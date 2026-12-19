@@ -1,26 +1,43 @@
-# Portfolio
+# Astro Starter Kit: Minimal
 
-## Sources d'images
+```sh
+npm create astro@latest -- --template minimal
+```
 
-### White Theme
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-[Github](https://www.flaticon.com/fr/icone-gratuite/logo-github_25231) Logo Github Icône crées par Dave Gandly - Flaticon
+## 🚀 Project Structure
 
-[LinkedIn](https://www.linkedin.com/in/your-profile/)
+Inside of your Astro project, you'll see the following folders and files:
 
-[Email](https://www.flaticon.com/fr/icones-gratuites/email) Email icônes créées par Pixel perfect - Flaticon
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
 
-[Code](https://www.flaticon.com/fr/icones-gratuites/code) Code icônes créées par KP Arts - Flaticon
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-[Musique](https://www.flaticon.com/fr/icones-gratuites/musique-google-play)
- Musique google play icônes créées par Freepik - Flaticon
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
 
-[Jeux Vidéos](https://www.flaticon.com/fr/icones-gratuites/jeu-garcon-avance) Jeu garçon avance icônes créées par Freepik - Flaticon
+Any static assets, like images, can be placed in the `public/` directory.
 
-### Dark Theme
+## 🧞 Commands
 
-[Code](https://www.iconsdb.com/white-icons/code-icon.html) White code icon - ICONSDB.COM
+All commands are run from the root of the project, from a terminal:
 
-[Musique](https://www.iconsdb.com/white-icons/note-icon.html) White note icon - ICONSDB.COM
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-[Jeux Vidéos](https://www.iconsdb.com/white-icons/joystick-icon.html) White joystick icon -  ICONSDB.COM
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
