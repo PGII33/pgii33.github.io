@@ -1,0 +1,1461 @@
+Directory structure:
+└── pgii33.github.io/
+    ├── README.md
+    ├── AGENTS.md
+    ├── astro.config.mjs
+    ├── package.json
+    ├── tsconfig.json
+    ├── src/
+    │   ├── content.config.ts
+    │   ├── assets/
+    │   │   └── projets/
+    │   │       ├── circus-claw-machine/
+    │   │       │   └── galerie6.webp
+    │   │       └── green-growth/
+    │   │           └── cover.webp
+    │   ├── components/
+    │   │   ├── AudioPlayer.astro
+    │   │   ├── BentoCard.astro
+    │   │   ├── Footer.astro
+    │   │   ├── GalleryLightbox.astro
+    │   │   ├── Header.astro
+    │   │   └── ProjectCard.astro
+    │   ├── content/
+    │   │   ├── musiques/
+    │   │   │   └── genese.json
+    │   │   └── projets/
+    │   │       ├── bublo.md
+    │   │       ├── dive-quest.md
+    │   │       ├── dup3.md
+    │   │       ├── finding-nemo.md
+    │   │       ├── green-growth.md
+    │   │       ├── hexmaster.md
+    │   │       ├── hexmaster2.md
+    │   │       └── labyrinth.md
+    │   ├── layouts/
+    │   │   └── BaseLayout.astro
+    │   ├── pages/
+    │   │   ├── a-propos.astro
+    │   │   ├── index.astro
+    │   │   ├── musiques.astro
+    │   │   └── projets/
+    │   │       ├── [slug].astro
+    │   │       └── index.astro
+    │   └── styles/
+    │       └── global.css
+    └── .github/
+        └── workflows/
+            └── build.yml
+
+================================================
+FILE: README.md
+================================================
+# Astro Starter Kit: Minimal
+
+```sh
+npm create astro@latest -- --template minimal
+```
+
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+
+
+================================================
+FILE: AGENTS.md
+================================================
+## Development
+
+When starting the dev server, use background mode:
+
+```
+astro dev --background
+```
+
+Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+## Documentation
+
+Full documentation: https://docs.astro.build
+
+Consult these guides before working on related tasks:
+
+- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
+- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
+- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
+- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
+- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+
+
+================================================
+FILE: astro.config.mjs
+================================================
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  site: 'https://pgii33.github.io',
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});
+
+
+================================================
+FILE: package.json
+================================================
+{
+  "name": "portfolio-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
+
+
+
+================================================
+FILE: tsconfig.json
+================================================
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
+}
+
+
+
+================================================
+FILE: src/content.config.ts
+================================================
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const projets = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projets' }),
+  schema: ({ image }) =>
+    z.object({
+      titre: z.string(),
+      category: z.enum(['pro', 'perso']).default('perso'),
+      featured: z.boolean().default(false),
+      dateDebut: z.string().optional(),
+      dateFin: z.string().optional(),
+      tags: z.array(z.string()).default([]),
+      members: z.array(z.string()).default([]),
+      link: z.string().optional(),
+      cover: image().optional(),
+      galerie: z
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string().default(''),
+          })
+        )
+        .default([]),
+    }),
+});
+
+const musiques = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/musiques' }),
+  schema: z.object({
+    titre: z.string(),
+    author: z.string(),
+    featured: z.boolean().default(false),
+    audio: z.string(),
+    sheet: z.string().optional(),
+    order: z.number().default(99),
+  }),
+});
+
+export const collections = { projets, musiques };
+
+
+================================================
+FILE: src/assets/projets/circus-claw-machine/galerie6.webp
+================================================
+[Binary file]
+
+
+================================================
+FILE: src/assets/projets/green-growth/cover.webp
+================================================
+[Binary file]
+
+
+================================================
+FILE: src/components/AudioPlayer.astro
+================================================
+---
+interface Props {
+  src: string;
+  title?: string;
+  class?: string;
+}
+
+const { src, title = '', class: className = '' } = Astro.props;
+---
+
+<div class={`audio-player rounded-xl border border-border-subtle bg-black/30 p-4 ${className}`}>
+  <audio id="main-audio" preload="metadata" src={src} class="hidden"></audio>
+
+  <div class="flex items-center gap-3">
+    <button
+      id="ap-play"
+      type="button"
+      aria-label="Lecture / Pause"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white transition hover:bg-accent/90"
+    >
+      <span id="ap-icon">▶</span>
+    </button>
+
+    <div class="flex-1">
+      <div class="flex items-center justify-between text-xs text-text-muted font-mono mb-1.5">
+        <span id="ap-current">00:00</span>
+        <span id="ap-duration">00:00</span>
+      </div>
+      <input
+        id="ap-seek"
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+        aria-label="Position de lecture"
+        class="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-white/10 accent-accent"
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  const audio = document.getElementById('main-audio') as HTMLAudioElement | null;
+  const playBtn = document.getElementById('ap-play');
+  const icon = document.getElementById('ap-icon');
+  const seek = document.getElementById('ap-seek') as HTMLInputElement | null;
+  const currentEl = document.getElementById('ap-current');
+  const durationEl = document.getElementById('ap-duration');
+
+  const fmt = (s: number) => {
+    if (!Number.isFinite(s)) return '00:00';
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
+
+  playBtn?.addEventListener('click', () => {
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play();
+      if (icon) icon.textContent = '⏸';
+    } else {
+      audio.pause();
+      if (icon) icon.textContent = '▶';
+    }
+  });
+
+  audio?.addEventListener('loadedmetadata', () => {
+    if (durationEl) durationEl.textContent = fmt(audio.duration);
+  });
+
+  audio?.addEventListener('timeupdate', () => {
+    if (!seek || !currentEl || !audio.duration) return;
+    seek.value = String((audio.currentTime / audio.duration) * 100);
+    currentEl.textContent = fmt(audio.currentTime);
+  });
+
+  audio?.addEventListener('ended', () => {
+    if (icon) icon.textContent = '▶';
+  });
+
+  seek?.addEventListener('input', () => {
+    if (!audio || !audio.duration) return;
+    audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+  });
+
+  // Permet aux boutons de la Bibliothèque de changer la piste du lecteur principal
+  document.querySelectorAll<HTMLButtonElement>('[data-audio-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!audio) return;
+      const newSrc = btn.dataset.audioSrc;
+      const newTitle = btn.dataset.audioTitle;
+      const newAuthor = btn.dataset.audioAuthor;
+      const newSheet = btn.dataset.audioSheet;
+      if (!newSrc) return;
+
+      audio.src = newSrc;
+      audio.play();
+      if (icon) icon.textContent = '⏸';
+
+      const titleEl = document.getElementById('featured-track-title');
+      const authorEl = document.getElementById('featured-track-author');
+      const sheetEl = document.getElementById('featured-track-sheet') as HTMLAnchorElement | null;
+      if (titleEl && newTitle) titleEl.textContent = newTitle;
+      if (authorEl && newAuthor) authorEl.textContent = `par ${newAuthor}`;
+      if (sheetEl && newSheet) sheetEl.href = newSheet;
+    });
+  });
+</script>
+
+
+================================================
+FILE: src/components/BentoCard.astro
+================================================
+---
+interface Props {
+  class?: string;
+  href?: string;
+}
+
+const { class: className = '', href } = Astro.props;
+const baseClasses =
+  'rounded-2xl border border-border-subtle bg-bg-card/90 backdrop-blur-sm transition-colors duration-200';
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class={`${baseClasses} ${href ? 'hover:border-white/20 hover:bg-bg-card-hover' : ''} ${className}`}
+>
+  <slot />
+</Tag>
+
+
+================================================
+FILE: src/components/Footer.astro
+================================================
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t border-border-subtle py-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-text-muted sm:flex-row sm:px-6">
+    <p>© {year} Micky MARI — Tous droits réservés</p>
+    <div class="flex items-center gap-6">
+      <a href="https://github.com/pgii33" target="_blank" rel="noopener noreferrer" class="hover:text-text-primary">
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/micky-mari/" target="_blank" rel="noopener noreferrer" class="hover:text-text-primary">
+        LinkedIn
+      </a>
+      <a href="mailto:micky.sg.mari@gmail.com" class="hover:text-text-primary">
+        Email
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+================================================
+FILE: src/components/GalleryLightbox.astro
+================================================
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+}
+
+const { images } = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2" id="gallery-grid">
+  {images.map((img, idx) => (
+    <button
+      type="button"
+      data-index={idx}
+      data-src={img.src.src}
+      data-alt={img.alt}
+      class="gallery-thumb group relative overflow-hidden rounded-xl border border-border-subtle bg-black/40 text-left"
+    >
+      <Image
+        src={img.src}
+        alt={img.alt}
+        class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+      <span class="block truncate px-3 py-2 text-xs text-text-muted">{img.alt}</span>
+    </button>
+  ))}
+</div>
+
+<!-- Lightbox modal -->
+<div
+  id="lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+>
+  <button
+    id="lb-close"
+    type="button"
+    aria-label="Fermer"
+    class="absolute right-4 top-4 rounded-full border border-white/20 bg-bg-card px-3 py-1.5 text-sm text-text-primary hover:bg-white/10"
+  >
+    ✕
+  </button>
+
+  <button
+    id="lb-prev"
+    type="button"
+    aria-label="Précédente"
+    class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-bg-card px-3 py-2 text-xl text-text-primary hover:bg-white/10"
+  >
+    ‹
+  </button>
+
+  <figure class="flex max-h-[90vh] max-w-4xl flex-col items-center gap-3">
+    <img id="lb-img" src="" alt="" class="max-h-[78vh] w-auto rounded-xl object-contain" />
+    <figcaption id="lb-caption" class="text-center text-sm text-text-muted"></figcaption>
+  </figure>
+
+  <button
+    id="lb-next"
+    type="button"
+    aria-label="Suivante"
+    class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-bg-card px-3 py-2 text-xl text-text-primary hover:bg-white/10"
+  >
+    ›
+  </button>
+</div>
+
+<script>
+  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-thumb'));
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
+  const lbCaption = document.getElementById('lb-caption');
+  let currentIndex = 0;
+
+  function show(index: number) {
+    if (!thumbs.length || !lbImg || !lbCaption) return;
+    currentIndex = (index + thumbs.length) % thumbs.length;
+    const item = thumbs[currentIndex];
+    lbImg.src = item.dataset.src || '';
+    lbImg.alt = item.dataset.alt || '';
+    lbCaption.textContent = `${item.dataset.alt || ''} (${currentIndex + 1}/${thumbs.length})`;
+  }
+
+  thumbs.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      show(i);
+      lightbox?.classList.remove('hidden');
+      lightbox?.classList.add('flex');
+    });
+  });
+
+  function close() {
+    lightbox?.classList.add('hidden');
+    lightbox?.classList.remove('flex');
+  }
+
+  document.getElementById('lb-close')?.addEventListener('click', close);
+  document.getElementById('lb-prev')?.addEventListener('click', () => show(currentIndex - 1));
+  document.getElementById('lb-next')?.addEventListener('click', () => show(currentIndex + 1));
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (lightbox?.classList.contains('hidden')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(currentIndex - 1);
+    if (e.key === 'ArrowRight') show(currentIndex + 1);
+  });
+</script>
+
+
+================================================
+FILE: src/components/Header.astro
+================================================
+---
+const pathname = Astro.url.pathname;
+const navLinks = [
+  { href: '/projets', label: 'Projets' },
+  { href: '/musiques', label: 'Musiques' },
+  { href: '/a-propos', label: 'À propos' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border-subtle bg-bg-base/80 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-text-primary">
+      <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+      <span>Micky MARI</span>
+    </a>
+
+    <!-- Navigation PC -->
+    <nav class="hidden items-center gap-8 sm:flex">
+      {navLinks.map((link) => {
+        const isActive = pathname.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            class={`text-sm font-medium transition-colors ${
+              isActive ? 'text-accent' : 'text-text-muted hover:text-text-primary'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Bouton Menu Mobile -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      class="inline-flex items-center justify-center rounded-lg border border-border-subtle p-2 text-text-muted hover:text-text-primary sm:hidden"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu Mobile déroulant -->
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-border-subtle bg-bg-base px-4 py-3 sm:hidden"
+  >
+    <div class="flex flex-col gap-2">
+      {navLinks.map((link) => {
+        const isActive = pathname.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            class={`rounded-lg px-3 py-2 text-sm font-medium ${
+              isActive ? 'bg-accent/10 text-accent' : 'text-text-muted hover:bg-white/5 hover:text-text-primary'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+</script>
+
+
+================================================
+FILE: src/components/ProjectCard.astro
+================================================
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BentoCard from './BentoCard.astro';
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+  compact?: boolean;
+}
+
+const { projet, compact = false } = Astro.props;
+const { titre, category, tags, dateFin, cover } = projet.data;
+---
+
+<BentoCard href={`/projets/${projet.id}`} class={`group flex h-full flex-col overflow-hidden ${compact ? 'p-4' : 'p-5'}`}>
+  {cover && !compact && (
+    <div class="mb-4 aspect-video w-full overflow-hidden rounded-xl border border-border-subtle bg-black/40">
+      <Image
+        src={cover}
+        alt={titre}
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+    </div>
+  )}
+
+  <div class="flex flex-1 flex-col">
+    <div class="mb-2 flex items-center justify-between gap-2">
+      <span
+        class={`font-mono text-[11px] uppercase tracking-wider ${
+          category === 'pro' ? 'text-accent' : 'text-text-muted'
+        }`}
+      >
+        {category === 'pro' ? 'Projet Pro' : 'Projet Perso'}
+      </span>
+      {dateFin && <span class="font-mono text-[11px] text-text-muted">{dateFin}</span>}
+    </div>
+
+    <h3 class={`font-semibold text-text-primary group-hover:text-accent transition-colors ${compact ? 'text-base' : 'text-xl'}`}>
+      {titre}
+    </h3>
+
+    {tags.length > 0 && (
+      <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+        {tags.slice(0, 3).map((tag) => (
+          <span class="rounded-md border border-border-subtle bg-white/5 px-2 py-0.5 font-mono text-[11px] text-text-muted">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+</BentoCard>
+
+
+================================================
+FILE: src/content/musiques/genese.json
+================================================
+{
+  "titre": "Genèse",
+  "author": "PGII",
+  "featured": true,
+  "audio": "/musiques/audio/PGII - Genèse.wav",
+  "sheet": "/musiques/sheets/PGII - Genèse.pdf",
+  "order": 1
+}
+
+
+================================================
+FILE: src/content/projets/bublo.md
+================================================
+---
+titre: "Bublo"
+category: "pro"
+featured: false
+dateDebut: "24/01/2025"
+dateFin: "26/01/2025"
+tags: ["Jeu vidéo", "Global Game Jam"]
+members:
+  - "untypequicode"
+  - "bluyou"
+  - "Vincentcestmoi"
+  - "PGII33"
+  - "mr-white-r"
+  - "zaofromage"
+  - "lulu-froid"
+  - "glagolem"
+link: ""
+cover: "../../assets/projets/bublo/cover.png"
+galerie:
+  - src: "../../assets/projets/bublo/galerie1.png"
+    alt: "Niveau"
+  - src: "../../assets/projets/bublo/galerie2.png"
+    alt: "Niveau"
+---
+
+Bublo est un platformer dans lequel vous devez, à l'aide de ventilateurs, guider une bulle vers la sortie d'un labyrinthe.
+
+Utilisez la touche `Espace` pour changer et placer des ventilateurs, ou suivre passivement la bulle. Lorsque vous ne suivez pas la bulle, vous vous déplacez à l'aide des touches `ZQSD`, orientez votre ventilateur avec les touches `A` et `E` ou la molette de la souris, et le placez avec le clic droit.
+
+
+================================================
+FILE: src/content/projets/dive-quest.md
+================================================
+---
+titre: "Dive Quest"
+category: "perso"
+featured: true
+dateDebut: "05/12/2024"
+dateFin: "06/12/2024"
+tags: ["Web", "Nuit de l'Info"]
+members: ["untypequicode", "pierrelahaye", "glagolem", "PGII33", "Vincentcestmoi"]
+link: "https://divequest.untypequicode.fr/"
+cover: "../../assets/projets/dive-quest/cover.png"
+galerie:
+  - src: "../../assets/projets/dive-quest/galerie1.png"
+    alt: "Bulle informative sur les veines et artères"
+  - src: "../../assets/projets/dive-quest/galerie2.png"
+    alt: "Bulle informative sur la glande thyroïde"
+---
+
+Dive Quest est un projet issu de la Nuit de l'Info 2024 dont le sujet était : « Et si l'océan était un corps humain ? ».
+
+Dans Dive Quest, on contrôle un plongeur dont, à partir d'une certaine profondeur, les organes sont assombris. En cliquant sur les organes, un texte apparaît afin de faire une comparaison entre les organes humains et les mécanismes de l'océan.
+
+
+================================================
+FILE: src/content/projets/dup3.md
+================================================
+---
+titre: "dup3"
+category: "pro"
+featured: false
+dateDebut: "04/12/2025"
+dateFin: "05/12/2025"
+tags: ["Web", "Nuit de l'Info"]
+members: ["PGII33", "YarkioL", "JOUSON-Mathis"]
+link: "https://dup3-ndi.github.io/dup3/"
+cover: "../../assets/projets/dup3/cover.png"
+galerie: []
+---
+
+Nous avons réalisé un site pédagogique qui permet de voir que certains appareils peuvent avoir des effets différents selon la manière dont ils sont fabriqués et des composants utilisés.
+
+Le site est aussi plutôt ludique et permet, en arrivant au bout (plutôt rapidement), de pouvoir jouer au Snake « caché ».
+
+
+================================================
+FILE: src/content/projets/finding-nemo.md
+================================================
+---
+titre: "Finding Nemo"
+category: "pro"
+featured: false
+dateDebut: "20/02/2024"
+dateFin: "03/06/2024"
+tags: ["Algorithmique", "Optimisation"]
+members: ["PGII33", "untypequicode", "quentin-msns"]
+link: "https://github.com/untypequicode/finding-nemo"
+galerie: []
+---
+
+Projet d'optimisation de sauvetage de poissons. Actuellement, le projet est en privé.
+
+
+================================================
+FILE: src/content/projets/green-growth.md
+================================================
+---
+titre: "Green Growth"
+category: "perso"
+featured: false
+dateDebut: "07/12/2023"
+dateFin: "08/12/2023"
+tags: ["Web", "Nuit de l'Info"]
+members: ["untypequicode", "Ciremy0", "PGII33", "Noruaric", "Vincentcestmoi"]
+link: "https://green-growth.untypequicode.fr/"
+cover: "../../assets/projets/green-growth/cover.webp"
+galerie:
+  - src: "../../assets/projets/green-growth/galerie1.png"
+    alt: "Page d'accueil"
+  - src: "../../assets/projets/green-growth/galerie2.png"
+    alt: "QCM"
+---
+
+Green Growth est un site web réalisé durant la Nuit de l'Info 2023 en 16h32 par notre équipe de cinq membres, dont l'objectif était de répondre à la problématique suivante : « Faire face au changement climatique : le vrai du faux ».
+
+Le site comporte une partie QCM pour mesurer vos connaissances, et une partie « s'informer » pour en acquérir de nouvelles.
+
+
+================================================
+FILE: src/content/projets/hexmaster.md
+================================================
+---
+titre: "HexMaster"
+category: "perso"
+featured: false
+dateDebut: "29/08/2025"
+dateFin: "13/03/2026"
+tags: ["Jeu vidéo", "Stratégie"]
+members:
+  - "PGII33 (dev)"
+  - "JOUSON-Mathis (contributeur)"
+  - "Vincentcestmoi (contributeurs)"
+  - "Anaëlle (FAN)"
+link: "https://github.com/PGII33/HexMaster/releases"
+cover: "../../assets/projets/hexmaster/cover.png"
+galerie:
+  - src: "../../assets/projets/hexmaster/galerie1.png"
+    alt: "Menu principal"
+  - src: "../../assets/projets/hexmaster/galerie2.png"
+    alt: "Menu jouer"
+  - src: "../../assets/projets/hexmaster/galerie3.png"
+    alt: "Écran de sélection des chapitres"
+  - src: "../../assets/projets/hexmaster/galerie4.png"
+    alt: "Placement des unités sur la carte"
+  - src: "../../assets/projets/hexmaster/galerie5.png"
+    alt: "Phase de combat"
+---
+
+HexMaster est un jeu de stratégie en tour par tour dans lequel on essaie de battre d'autres factions.
+
+Le but est de maîtriser chaque faction. Pour cela, vous devrez vaincre la campagne.
+
+
+================================================
+FILE: src/content/projets/hexmaster2.md
+================================================
+---
+titre: "HexMaster2"
+category: "perso"
+featured: false
+dateDebut: ""
+dateFin: ""
+tags: ["Jeu vidéo", "Stratégie"]
+members: ["PGII33"]
+link: "https://github.com/PGII33/HexMaster2"
+galerie: []
+---
+
+Le successeur de HexMaster. Ce jeu est bien plus ambitieux et complexe que son prédécesseur.
+
+
+================================================
+FILE: src/content/projets/labyrinth.md
+================================================
+---
+titre: "Labyrinth"
+category: "pro"
+featured: false
+dateDebut: "18/09/2024"
+dateFin: "14/03/2025"
+tags: ["Algorithmique", "Université"]
+members: ["PGII33", "Vincentcestmoi", "AnMi79"]
+link: "https://github.com/Universite-de-Bordeaux/labyrinth"
+cover: "../../assets/projets/labyrinth/cover.png"
+galerie:
+  - src: "../../assets/projets/labyrinth/galerie1.png"
+    alt: "Usage"
+  - src: "../../assets/projets/labyrinth/galerie2.png"
+    alt: "10x10 Comb Maze"
+  - src: "../../assets/projets/labyrinth/galerie3.png"
+    alt: "10x10 One Way Maze"
+  - src: "../../assets/projets/labyrinth/galerie4.png"
+    alt: "10x10 One Comb Maze"
+  - src: "../../assets/projets/labyrinth/galerie5.png"
+    alt: "10x10 Hunt and Kill Maze"
+  - src: "../../assets/projets/labyrinth/galerie6.png"
+    alt: "10x10 Cross Maze"
+---
+
+Projet de création de labyrinthes et de solveurs dans le cadre de la matière « projet de programmation » du complément CMI.
+
+
+================================================
+FILE: src/layouts/BaseLayout.astro
+================================================
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Micky MARI — Portfolio',
+  description = 'Portfolio de Micky MARI — Étudiant en CMI OPTIM, développeur, musicien et créateur de jeux vidéo.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:py-12">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+
+================================================
+FILE: src/pages/a-propos.astro
+================================================
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/BentoCard.astro';
+---
+
+<BaseLayout title="À propos — Micky MARI">
+  <h1 class="mb-8 text-3xl font-bold tracking-tight">À propos</h1>
+
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+    <BentoCard class="p-6 md:col-span-2">
+      <h2 class="text-lg font-semibold text-accent">Qui suis-je ?</h2>
+      <p class="mt-3 leading-relaxed text-text-muted">
+        Salut, je suis Micky MARI actuellement en CMI OPTIM à l'Université de Bordeaux.
+        J'aime apprendre de nouvelles choses et développer des projets seul et avec mes amis.
+      </p>
+    </BentoCard>
+
+    <BentoCard class="p-6">
+      <h2 class="text-lg font-semibold text-accent">Passions</h2>
+      <ul class="mt-3 space-y-2 text-sm text-text-primary">
+        <li>💻 Développement</li>
+        <li>🎵 Musique</li>
+        <li>🎮 Jeux vidéos</li>
+      </ul>
+    </BentoCard>
+
+    <BentoCard class="p-6 md:col-span-2">
+      <h2 class="text-lg font-semibold text-accent">Des conseils ?</h2>
+      <p class="mt-3 leading-relaxed text-text-muted">
+        Vous êtes expérimenté dans le développement, la musique ou les jeux vidéo ? J'aimerais
+        beaucoup avoir votre avis et vos conseils sur mes projets. N'hésitez pas à me contacter à{' '}
+        <a href="mailto:micky.sg.mari@gmail.com" class="text-text-primary underline hover:text-accent">
+          micky.sg.mari@gmail.com
+        </a>{' '}
+        pour échanger et partager votre expertise !
+      </p>
+    </BentoCard>
+
+    <BentoCard class="p-6">
+      <h2 class="text-lg font-semibold text-accent">Contacts</h2>
+      <ul class="mt-3 space-y-3 text-sm">
+        <li>
+          <a href="https://github.com/pgii33" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary">
+            GitHub — PGII33
+          </a>
+        </li>
+        <li>
+          <a href="mailto:micky.sg.mari@gmail.com" class="text-text-muted hover:text-text-primary">
+            micky.sg.mari@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/micky-mari/" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary">
+            LinkedIn — micky mari
+          </a>
+        </li>
+      </ul>
+    </BentoCard>
+  </div>
+</BaseLayout>
+
+
+================================================
+FILE: src/pages/index.astro
+================================================
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/BentoCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
+
+const allProjets = await getCollection('projets');
+const featuredProjet = allProjets.find((p) => p.data.featured) ?? allProjets[0];
+const projetsPro = allProjets.filter((p) => p.data.category === 'pro');
+const projetsPerso = allProjets.filter((p) => p.data.category === 'perso');
+
+const allMusiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
+const featuredMusique = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
+---
+
+<BaseLayout title="Micky MARI — Portfolio">
+  <!-- Hero Bento -->
+  <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <BentoCard class="flex flex-col justify-between p-8 lg:col-span-6">
+      <div>
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Micky MARI</h1>
+        <p class="mt-2 font-mono text-sm text-accent">CMI OPTIM · Développement · Musique</p>
+        <p class="mt-4 leading-relaxed text-text-muted">
+          Étudiant en CMI OPTIM à l'Université de Bordeaux. J'aime apprendre de nouvelles choses et
+          développer des projets seul ou avec mes amis, entre code, jeux vidéo et composition musicale.
+        </p>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-2">
+        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">C++</span>
+        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">Python</span>
+        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">TypeScript</span>
+        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">Astro</span>
+        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">Tailwind</span>
+      </div>
+    </BentoCard>
+
+    {featuredProjet && (
+      <BentoCard href={`/projets/${featuredProjet.id}`} class="group flex flex-col overflow-hidden p-5 lg:col-span-6">
+        {featuredProjet.data.cover && (
+          <div class="mb-4 aspect-video w-full overflow-hidden rounded-xl border border-border-subtle bg-black/40">
+            <Image
+              src={featuredProjet.data.cover}
+              alt={featuredProjet.data.titre}
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+        )}
+        <span class="font-mono text-xs uppercase tracking-wider text-accent">Projet en vedette</span>
+        <h2 class="mt-1 text-2xl font-semibold group-hover:text-accent transition-colors">
+          {featuredProjet.data.titre}
+        </h2>
+        <span class="mt-3 text-sm font-medium text-text-muted group-hover:text-text-primary">
+          Voir le projet →
+        </span>
+      </BentoCard>
+    )}
+  </section>
+
+  <!-- Projets Pro -->
+  <section class="mt-14">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="flex items-center gap-2.5 text-xl font-semibold">
+        <span class="h-5 w-1 rounded-full bg-accent"></span>
+        Projets Pro
+      </h2>
+      <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
+    </div>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {projetsPro.slice(0, 2).map((projet) => <ProjectCard projet={projet} />)}
+    </div>
+  </section>
+
+  <!-- Projets Perso -->
+  <section class="mt-14">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="flex items-center gap-2.5 text-xl font-semibold">
+        <span class="h-5 w-1 rounded-full bg-white/30"></span>
+        Projets Perso
+      </h2>
+      <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
+    </div>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {projetsPerso.slice(0, 3).map((projet) => <ProjectCard projet={projet} compact />)}
+    </div>
+  </section>
+
+  <!-- Aperçu Musiques -->
+  {featuredMusique && (
+    <section class="mt-14">
+      <div class="mb-5 flex items-end justify-between">
+        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
+          <span class="h-5 w-1 rounded-full bg-accent"></span>
+          Musiques & Partitions
+        </h2>
+        <a href="/musiques" class="text-sm text-text-muted hover:text-text-primary">Ouvrir la bibliothèque →</a>
+      </div>
+      <BentoCard class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between">
+        <div class="md:w-1/3">
+          <span class="font-mono text-xs uppercase tracking-wider text-accent">À l'écoute</span>
+          <h3 class="mt-1 text-xl font-semibold">{featuredMusique.data.titre}</h3>
+          <p class="text-sm text-text-muted">par {featuredMusique.data.author}</p>
+        </div>
+        <div class="flex-1">
+          <AudioPlayer src={featuredMusique.data.audio} />
+        </div>
+        <a
+          href={featuredMusique.data.sheet}
+          download
+          class="inline-flex shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium hover:bg-white/10"
+        >
+          Partition PDF ↓
+        </a>
+      </BentoCard>
+    </section>
+  )}
+</BaseLayout>
+
+
+================================================
+FILE: src/pages/musiques.astro
+================================================
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/BentoCard.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
+
+const allMusiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
+const featured = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
+const library = allMusiques.filter((m) => m.id !== featured.id);
+---
+
+<BaseLayout title="Musiques & Partitions — Micky MARI">
+  <h1 class="mb-8 text-3xl font-bold tracking-tight">Musiques & Partitions</h1>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Lecteur principal -->
+    <BentoCard class="flex flex-col justify-between p-6 lg:col-span-5">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-accent">À l'écoute</span>
+        <h2 id="featured-track-title" class="mt-1 text-2xl font-semibold">
+          {featured.data.titre}
+        </h2>
+        <p id="featured-track-author" class="text-sm text-text-muted">
+          par {featured.data.author}
+        </p>
+      </div>
+
+      <AudioPlayer src={featured.data.audio} class="my-6" />
+
+      <div class="space-y-3">
+        <a
+          id="featured-track-sheet"
+          href={featured.data.sheet}
+          download
+          class="inline-flex w-full items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium transition hover:bg-white/10"
+        >
+          Télécharger la partition (PDF) ↓
+        </a>
+        <p class="text-center text-xs text-text-muted">
+          Partage autorisé avec mention de l'auteur.
+        </p>
+      </div>
+    </BentoCard>
+
+    <!-- Bibliothèque & Transcriptions élargie -->
+    <BentoCard class="p-6 lg:col-span-7">
+      <h2 class="mb-4 text-lg font-semibold">Bibliothèque & Transcriptions</h2>
+      <ul class="divide-y divide-border-subtle">
+        {library.map((track) => (
+          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="font-medium text-text-primary">{track.data.titre}</p>
+              <p class="text-xs text-text-muted">par {track.data.author}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                data-audio-src={track.data.audio}
+                data-audio-title={track.data.titre}
+                data-audio-author={track.data.author}
+                data-audio-sheet={track.data.sheet}
+                class="rounded-md border border-border-subtle px-3 py-1.5 text-xs font-medium text-text-primary transition hover:border-accent/50 hover:text-accent"
+              >
+                ▶ Écouter
+              </button>
+              <a
+                href={track.data.sheet}
+                download
+                class="rounded-md bg-white/5 px-3 py-1.5 text-xs font-medium text-text-muted transition hover:bg-white/10 hover:text-text-primary"
+              >
+                PDF ↓
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </BentoCard>
+  </div>
+</BaseLayout>
+
+
+================================================
+FILE: src/pages/projets/[slug].astro
+================================================
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BentoCard from '../../components/BentoCard.astro';
+import GalleryLightbox from '../../components/GalleryLightbox.astro';
+
+export async function getStaticPaths() {
+  const projets = await getCollection('projets');
+  return projets.map((projet) => ({
+    params: { slug: projet.id },
+    props: { projet },
+  }));
+}
+
+const { projet } = Astro.props;
+const { Content } = await render(projet);
+const { titre, category, dateDebut, dateFin, members, link, tags, cover, galerie } = projet.data;
+---
+
+<BaseLayout title={`${titre} — Micky MARI`}>
+  <a href="/projets" class="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text-primary">
+    ← Retour aux projets
+  </a>
+
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{titre}</h1>
+    <span
+      class={`rounded-full border px-3 py-0.5 font-mono text-xs uppercase ${
+        category === 'pro'
+          ? 'border-accent/40 bg-accent/10 text-accent'
+          : 'border-border-subtle bg-white/5 text-text-muted'
+      }`}
+    >
+      {category === 'pro' ? 'Projet Pro' : 'Projet Perso'}
+    </span>
+  </div>
+
+  <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <!-- Colonne principale -->
+    <div class="space-y-8 lg:col-span-8">
+      {cover && (
+        <div class="overflow-hidden rounded-2xl border border-border-subtle bg-black/40">
+          <Image src={cover} alt={titre} class="aspect-video w-full object-cover" />
+        </div>
+      )}
+
+      <BentoCard class="p-6">
+        <h2 class="mb-4 text-lg font-semibold">À propos du projet</h2>
+        <div class="space-y-4 leading-relaxed text-text-muted">
+          <Content />
+        </div>
+        {tags.length > 0 && (
+          <div class="mt-6 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </BentoCard>
+
+      {galerie.length > 0 && (
+        <section>
+          <h2 class="mb-4 text-lg font-semibold">Galerie</h2>
+          <GalleryLightbox images={galerie} />
+        </section>
+      )}
+    </div>
+
+    <!-- Barre latérale métadonnées -->
+    <aside class="lg:col-span-4">
+      <BentoCard class="sticky top-24 space-y-5 p-6">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-text-muted">Détails</h2>
+
+        {(dateDebut || dateFin) && (
+          <div>
+            <p class="text-xs text-text-muted">Dates</p>
+            <p class="mt-1 font-mono text-sm">
+              {dateDebut ?? '?'} — {dateFin ?? '?'}
+            </p>
+          </div>
+        )}
+
+        {members.length > 0 && (
+          <div>
+            <p class="text-xs text-text-muted">Membres</p>
+            <ul class="mt-1 space-y-1 text-sm text-text-primary">
+              {members.map((m) => <li>{m}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {link && (
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent/90"
+          >
+            Voir le projet →
+          </a>
+        )}
+      </BentoCard>
+    </aside>
+  </div>
+</BaseLayout>
+
+
+================================================
+FILE: src/pages/projets/index.astro
+================================================
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const allProjets = await getCollection('projets');
+const projetsPro = allProjets.filter((p) => p.data.category === 'pro');
+const projetsPerso = allProjets.filter((p) => p.data.category === 'perso');
+---
+
+<BaseLayout title="Projets — Micky MARI">
+  <h1 class="text-3xl font-bold tracking-tight">Projets</h1>
+  <p class="mt-2 text-text-muted">Sélection de projets pro et de projets perso.</p>
+
+  <!-- Filtres -->
+  <div class="mt-6 flex flex-wrap gap-2" role="tablist">
+    <button data-filter="all" class="filter-btn rounded-full border border-accent bg-accent/15 px-4 py-1.5 text-sm font-medium text-accent">
+      Tous
+    </button>
+    <button data-filter="pro" class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary">
+      Projets Pro ({projetsPro.length})
+    </button>
+    <button data-filter="perso" class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary">
+      Projets Perso ({projetsPerso.length})
+    </button>
+  </div>
+
+  <!-- Section Pro -->
+  <section data-section="pro" class="mt-10">
+    <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
+      <span class="h-4 w-1 rounded-full bg-accent"></span>
+      Projets Pro
+    </h2>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {projetsPro.map((projet) => <ProjectCard projet={projet} />)}
+    </div>
+  </section>
+
+  <!-- Section Perso -->
+  <section data-section="perso" class="mt-12">
+    <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
+      <span class="h-4 w-1 rounded-full bg-white/30"></span>
+      Projets Perso
+    </h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {projetsPerso.map((projet) => <ProjectCard projet={projet} compact />)}
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const sections = document.querySelectorAll<HTMLElement>('[data-section]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('border-accent', active);
+          b.classList.toggle('bg-accent/15', active);
+          b.classList.toggle('text-accent', active);
+          b.classList.toggle('border-border-subtle', !active);
+          b.classList.toggle('bg-white/5', !active);
+          b.classList.toggle('text-text-muted', !active);
+        });
+        sections.forEach((sec) => {
+          sec.classList.toggle('hidden', filter !== 'all' && sec.dataset.section !== filter);
+        });
+      });
+    });
+  </script>
+</BaseLayout>
+
+
+================================================
+FILE: src/styles/global.css
+================================================
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #0A0A0B;
+  --color-bg-card: #141417;
+  --color-bg-card-hover: #1C1C21;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-accent: #3B82F6;
+  --color-text-primary: #FAFAFA;
+  --color-text-muted: #A1A1AA;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary font-sans antialiased;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+
+================================================
+FILE: .github/workflows/build.yml
+================================================
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with Astro
+        run: npm run build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+

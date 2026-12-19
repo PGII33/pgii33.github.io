@@ -1,0 +1,78 @@
+---
+const pathname = Astro.url.pathname;
+const navLinks = [
+  { href: '/projets', label: 'Projets' },
+  { href: '/musiques', label: 'Musiques' },
+  { href: '/a-propos', label: 'À propos' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border-subtle bg-bg-base/80 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-text-primary">
+      <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+      <span>Micky MARI</span>
+    </a>
+
+    <!-- Navigation PC -->
+    <nav class="hidden items-center gap-8 sm:flex">
+      {navLinks.map((link) => {
+        const isActive = pathname.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            class={`text-sm font-medium transition-colors ${
+              isActive ? 'text-accent' : 'text-text-muted hover:text-text-primary'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Bouton Menu Mobile -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      class="inline-flex items-center justify-center rounded-lg border border-border-subtle p-2 text-text-muted hover:text-text-primary sm:hidden"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu Mobile déroulant -->
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-border-subtle bg-bg-base px-4 py-3 sm:hidden"
+  >
+    <div class="flex flex-col gap-2">
+      {navLinks.map((link) => {
+        const isActive = pathname.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            class={`rounded-lg px-3 py-2 text-sm font-medium ${
+              isActive ? 'bg-accent/10 text-accent' : 'text-text-muted hover:bg-white/5 hover:text-text-primary'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+</script>

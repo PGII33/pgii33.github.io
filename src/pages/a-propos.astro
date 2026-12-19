@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/BentoCard.astro';
+---
+
+<BaseLayout title="À propos — Micky MARI">
+  <h1 class="mb-8 text-3xl font-bold tracking-tight">À propos</h1>
+
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+    <BentoCard class="p-6 md:col-span-2">
+      <h2 class="text-lg font-semibold text-accent">Qui suis-je ?</h2>
+      <p class="mt-3 leading-relaxed text-text-muted">
+        Salut, je suis Micky MARI actuellement en CMI OPTIM à l'Université de Bordeaux.
+        J'aime apprendre de nouvelles choses et développer des projets seul et avec mes amis.
+      </p>
+    </BentoCard>
+
+    <BentoCard class="p-6">
+      <h2 class="text-lg font-semibold text-accent">Passions</h2>
+      <ul class="mt-3 space-y-2 text-sm text-text-primary">
+        <li>💻 Développement</li>
+        <li>🎵 Musique</li>
+        <li>🎮 Jeux vidéos</li>
+      </ul>
+    </BentoCard>
+
+    <BentoCard class="p-6 md:col-span-2">
+      <h2 class="text-lg font-semibold text-accent">Des conseils ?</h2>
+      <p class="mt-3 leading-relaxed text-text-muted">
+        Vous êtes expérimenté dans le développement, la musique ou les jeux vidéo ? J'aimerais
+        beaucoup avoir votre avis et vos conseils sur mes projets. N'hésitez pas à me contacter à{' '}
+        <a href="mailto:micky.sg.mari@gmail.com" class="text-text-primary underline hover:text-accent">
+          micky.sg.mari@gmail.com
+        </a>{' '}
+        pour échanger et partager votre expertise !
+      </p>
+    </BentoCard>
+
+    <BentoCard class="p-6">
+      <h2 class="text-lg font-semibold text-accent">Contacts</h2>
+      <ul class="mt-3 space-y-3 text-sm">
+        <li>
+          <a href="https://github.com/pgii33" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary">
+            GitHub — PGII33
+          </a>
+        </li>
+        <li>
+          <a href="mailto:micky.sg.mari@gmail.com" class="text-text-muted hover:text-text-primary">
+            micky.sg.mari@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/micky-mari/" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary">
+            LinkedIn — micky mari
+          </a>
+        </li>
+      </ul>
+    </BentoCard>
+  </div>
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const allProjets = await getCollection('projets');
+const projetsPro = allProjets.filter((p) => p.data.category === 'pro');
+const projetsPerso = allProjets.filter((p) => p.data.category === 'perso');
+---
+
+<BaseLayout title="Projets — Micky MARI">
+  <h1 class="text-3xl font-bold tracking-tight">Projets</h1>
+  <p class="mt-2 text-text-muted">Sélection de projets pro et de projets perso.</p>
+
+  <!-- Filtres -->
+  <div class="mt-6 flex flex-wrap gap-2" role="tablist">
+    <button data-filter="all" class="filter-btn rounded-full border border-accent bg-accent/15 px-4 py-1.5 text-sm font-medium text-accent">
+      Tous
+    </button>
+    <button data-filter="pro" class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary">
+      Projets Pro ({projetsPro.length})
+    </button>
+    <button data-filter="perso" class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary">
+      Projets Perso ({projetsPerso.length})
+    </button>
+  </div>
+
+  <!-- Section Pro -->
+  <section data-section="pro" class="mt-10">
+    <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
+      <span class="h-4 w-1 rounded-full bg-accent"></span>
+      Projets Pro
+    </h2>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {projetsPro.map((projet) => <ProjectCard projet={projet} />)}
+    </div>
+  </section>
+
+  <!-- Section Perso -->
+  <section data-section="perso" class="mt-12">
+    <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
+      <span class="h-4 w-1 rounded-full bg-white/30"></span>
+      Projets Perso
+    </h2>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {projetsPerso.map((projet) => <ProjectCard projet={projet} compact />)}
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const sections = document.querySelectorAll<HTMLElement>('[data-section]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('border-accent', active);
+          b.classList.toggle('bg-accent/15', active);
+          b.classList.toggle('text-accent', active);
+          b.classList.toggle('border-border-subtle', !active);
+          b.classList.toggle('bg-white/5', !active);
+          b.classList.toggle('text-text-muted', !active);
+        });
+        sections.forEach((sec) => {
+          sec.classList.toggle('hidden', filter !== 'all' && sec.dataset.section !== filter);
+        });
+      });
+    });
+  </script>
+</BaseLayout>

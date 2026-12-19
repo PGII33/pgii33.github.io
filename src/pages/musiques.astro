@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/BentoCard.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
+
+const allMusiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
+const featured = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
+const library = allMusiques.filter((m) => m.id !== featured.id);
+---
+
+<BaseLayout title="Musiques & Partitions — Micky MARI">
+  <h1 class="mb-8 text-3xl font-bold tracking-tight">Musiques & Partitions</h1>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Lecteur principal -->
+    <BentoCard class="flex flex-col justify-between p-6 lg:col-span-5">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-accent">À l'écoute</span>
+        <h2 id="featured-track-title" class="mt-1 text-2xl font-semibold">
+          {featured.data.titre}
+        </h2>
+        <p id="featured-track-author" class="text-sm text-text-muted">
+          par {featured.data.author}
+        </p>
+      </div>
+
+      <AudioPlayer src={featured.data.audio} class="my-6" />
+
+      <div class="space-y-3">
+        <a
+          id="featured-track-sheet"
+          href={featured.data.sheet}
+          download
+          class="inline-flex w-full items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium transition hover:bg-white/10"
+        >
+          Télécharger la partition (PDF) ↓
+        </a>
+        <p class="text-center text-xs text-text-muted">
+          Partage autorisé avec mention de l'auteur.
+        </p>
+      </div>
+    </BentoCard>
+
+    <!-- Bibliothèque & Transcriptions élargie -->
+    <BentoCard class="p-6 lg:col-span-7">
+      <h2 class="mb-4 text-lg font-semibold">Bibliothèque & Transcriptions</h2>
+      <ul class="divide-y divide-border-subtle">
+        {library.map((track) => (
+          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="font-medium text-text-primary">{track.data.titre}</p>
+              <p class="text-xs text-text-muted">par {track.data.author}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                data-audio-src={track.data.audio}
+                data-audio-title={track.data.titre}
+                data-audio-author={track.data.author}
+                data-audio-sheet={track.data.sheet}
+                class="rounded-md border border-border-subtle px-3 py-1.5 text-xs font-medium text-text-primary transition hover:border-accent/50 hover:text-accent"
+              >
+                ▶ Écouter
+              </button>
+              <a
+                href={track.data.sheet}
+                download
+                class="rounded-md bg-white/5 px-3 py-1.5 text-xs font-medium text-text-muted transition hover:bg-white/10 hover:text-text-primary"
+              >
+                PDF ↓
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </BentoCard>
+  </div>
+</BaseLayout>
