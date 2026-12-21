@@ -20,3 +20,23 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Règles de catégorisation des projets (`tags` vs `stack`)
+
+Le frontmatter de chaque projet dans `src/content/projets/*.md` sépare deux types d'informations :
+
+1. **`tags`** : mots-clés descriptifs affichés **uniquement sur la fiche du projet** et les cartes (ex. `Travail en équipe`, `Nuit de l'Info`, `Global Game Jam`, `Université`, `Jeu vidéo`, `Stratégie`, etc.). Ces éléments ne sont **jamais** agrégés dans la page *À propos*.
+2. **`stack`** : données techniques **agrégées automatiquement** dans la section **Compétences techniques** de `src/pages/a-propos.astro`. Elles doivent donc être concrètes, différenciantes et utiles pour un recruteur ou un pair.
+
+### Ce qui va dans chaque champ de `stack`
+
+* **`stack.langages`** : langages de programmation et de balisage utilisés (`Python`, `C++`, `TypeScript`, `JavaScript`, `HTML`, `CSS`, etc.).
+* **`stack.technologies`** : outils transversaux de développement, versioning et environnement (`Git`, `GitHub`, `Docker`, etc.). Ne pas y placer les frameworks web (`Astro`, `Tailwind CSS`) qui vont dans `competences.web`.
+* **`stack.competences.web`** : frameworks, bibliothèques et technologies web spécifiques (`Astro`, `Tailwind CSS`, etc.).
+* **`stack.competences.optimisation`** : méthodes et concepts précis de recherche opérationnelle / optimisation (`Programmation linéaire`, `Formalisation de problème`, `Heuristiques`, `Métaheuristiques`, `Solveurs`, etc.).
+  * *À éviter* : termes génériques trop vagues comme `Algorithmique`, `Optimisation`, `Graphes` ou `Structures de données`.
+* **`stack.competences.ia`** : librairies Python et méthodes concrètes utilisées en IA / data (`scikit-learn`, `pandas`, `numpy`, `NLP`, `Analyse de sentiment`, etc.).
+* **`stack.competences.logiciel`** : bibliothèques, moteurs et frameworks applicatifs ou jeu vidéo (`Pygame`, `Godot`, `SDL2`, etc.).
+  * *À éviter* : notions génériques ou évidentes comme `Travail en équipe`, `Prototypage rapide` ou `Conception logicielle` (les réserver à `tags` si besoin sur la fiche projet).
+
+> **Note** : La section **Compétences techniques** de la page *À propos* est générée dynamiquement à partir des projets. Il est normal que certaines catégories soient temporairement vides ou allégées tant que tous les fichiers `.md` n'ont pas été mis à jour selon ces règles.
