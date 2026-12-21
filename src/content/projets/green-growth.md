@@ -5,7 +5,12 @@ featured: false
 dateDebut: "07/12/2023"
 dateFin: "08/12/2023"
 tags: ["Web", "Nuit de l'Info"]
-members: ["untypequicode", "Ciremy0", "PGII33", "Noruaric", "Vincentcestmoi"]
+stack:
+  langages: ["HTML", "CSS", "JavaScript"]
+  technologies: ["Git", "GitHub"]
+  competences:
+    web: ["Développement Web", "Travail en équipe"]
+members: ["Ethan FACCA", "Ciremy0", "Micky MARI", "Noruaric", "Vincent BRUNEAU"]
 link: "https://green-growth.untypequicode.fr/"
 cover: "../../assets/projets/green-growth/cover.webp"
 galerie:

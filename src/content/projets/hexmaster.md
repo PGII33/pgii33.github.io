@@ -5,10 +5,15 @@ featured: false
 dateDebut: "29/08/2025"
 dateFin: "13/03/2026"
 tags: ["Jeu vidéo", "Stratégie"]
+stack:
+  langages: []
+  technologies: ["Git", "GitHub"]
+  competences:
+    logiciel: ["Game Design"]
 members:
-  - "PGII33 (dev)"
-  - "JOUSON-Mathis (contributeur)"
-  - "Vincentcestmoi (contributeur)"
+  - "Micky MARI (dev)"
+  - "Mathis JOUSON (contributeur)"
+  - "Vincent BRUNEAU (contributeur)"
   - "Anaëlle (FAN)"
 link: "https://github.com/PGII33/HexMaster/releases"
 cover: "../../assets/projets/hexmaster/cover.png"

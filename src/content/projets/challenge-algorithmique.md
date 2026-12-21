@@ -5,7 +5,12 @@ featured: false
 dateDebut: "29/09/2025"
 dateFin: "23/12/2025"
 tags: ["Algorithmique", "Optimisation"]
-members: ["PGII33", "vincentcestmoi"]
+stack:
+  langages: ["Python"]
+  technologies: ["Git", "GitHub"]
+  competences:
+    optimisation: ["Algorithmique", "Optimisation", "Modélisation mathématique"]
+members: ["Micky MARI", "Vincent BRUNEAU"]
 link: "https://github.com/Universite-de-Bordeaux/challenge_algorithmique"
 galerie: []
 ---

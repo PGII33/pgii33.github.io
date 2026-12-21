@@ -9,7 +9,8 @@ import AudioPlayer from '../components/AudioPlayer.astro';
 const allProjets = await getCollection('projets');
 const featuredProjet = allProjets.find((p) => p.data.featured) ?? allProjets[0];
 const projetsPro = allProjets.filter((p) => p.data.category === 'pro');
-const projetsPerso = allProjets.filter((p) => p.data.category === 'perso');
+const projetsAcademiques = allProjets.filter((p) => p.data.category === 'academique');
+const projetsIndependants = allProjets.filter((p) => p.data.category === 'independant');
 
 const allMusiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
 const featuredMusique = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
@@ -21,7 +22,7 @@ const featuredMusique = allMusiques.find((m) => m.data.featured) ?? allMusiques[
     <BentoCard class="flex flex-col justify-between p-8 lg:col-span-6">
       <div>
         <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Micky MARI</h1>
-        <p class="mt-2 font-mono text-sm text-accent">CMI OPTIM · Développement · Musique</p>
+        <p class="mt-2 font-mono text-sm text-accent">CMI OSIA · Optimisation · Musique</p>
         <p class="mt-4 leading-relaxed text-text-muted">
           Étudiant en première année de master CMI OSIA à l'Université de Bordeaux. J'aime apprendre de nouvelles choses et
           développer des projets seul ou avec mes amis, entre code, jeux vidéo et composition musicale.
@@ -48,7 +49,7 @@ const featuredMusique = allMusiques.find((m) => m.data.featured) ?? allMusiques[
           </div>
         )}
         <span class="font-mono text-xs uppercase tracking-wider text-accent">Projet en vedette</span>
-        <h2 class="mt-1 text-2xl font-semibold group-hover:text-accent transition-colors">
+        <h2 class="mt-1 text-2xl font-semibold transition-colors group-hover:text-accent">
           {featuredProjet.data.titre}
         </h2>
         <span class="mt-3 text-sm font-medium text-text-muted group-hover:text-text-primary">
@@ -59,32 +60,52 @@ const featuredMusique = allMusiques.find((m) => m.data.featured) ?? allMusiques[
   </section>
 
   <!-- Projets Pro -->
-  <section class="mt-14">
-    <div class="mb-5 flex items-end justify-between">
-      <h2 class="flex items-center gap-2.5 text-xl font-semibold">
-        <span class="h-5 w-1 rounded-full bg-accent"></span>
-        Projets Pro
-      </h2>
-      <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
-    </div>
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {projetsPro.slice(0, 2).map((projet) => <ProjectCard projet={projet} />)}
-    </div>
-  </section>
+  {projetsPro.length > 0 && (
+    <section class="mt-14">
+      <div class="mb-5 flex items-end justify-between">
+        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
+          <span class="h-5 w-1 rounded-full bg-accent"></span>
+          Projets Pro
+        </h2>
+        <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {projetsPro.slice(0, 2).map((projet) => <ProjectCard projet={projet} />)}
+      </div>
+    </section>
+  )}
 
-  <!-- Projets Perso -->
-  <section class="mt-14">
-    <div class="mb-5 flex items-end justify-between">
-      <h2 class="flex items-center gap-2.5 text-xl font-semibold">
-        <span class="h-5 w-1 rounded-full bg-white/30"></span>
-        Projets Perso
-      </h2>
-      <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
-    </div>
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {projetsPerso.slice(0, 3).map((projet) => <ProjectCard projet={projet} compact />)}
-    </div>
-  </section>
+  <!-- Projets Académiques -->
+  {projetsAcademiques.length > 0 && (
+    <section class="mt-14">
+      <div class="mb-5 flex items-end justify-between">
+        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
+          <span class="h-5 w-1 rounded-full bg-emerald-400"></span>
+          Projets Académiques
+        </h2>
+        <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projetsAcademiques.slice(0, 3).map((projet) => <ProjectCard projet={projet} compact />)}
+      </div>
+    </section>
+  )}
+
+  <!-- Projets Indépendants -->
+  {projetsIndependants.length > 0 && (
+    <section class="mt-14">
+      <div class="mb-5 flex items-end justify-between">
+        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
+          <span class="h-5 w-1 rounded-full bg-white/30"></span>
+          Projets Indépendants
+        </h2>
+        <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projetsIndependants.slice(0, 3).map((projet) => <ProjectCard projet={projet} compact />)}
+      </div>
+    </section>
+  )}
 
   <!-- Aperçu Musiques -->
   {featuredMusique && (
@@ -105,13 +126,15 @@ const featuredMusique = allMusiques.find((m) => m.data.featured) ?? allMusiques[
         <div class="flex-1">
           <AudioPlayer src={featuredMusique.data.audio} />
         </div>
-        <a
-          href={featuredMusique.data.sheet}
-          download
-          class="inline-flex shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium hover:bg-white/10"
-        >
-          Partition PDF ↓
-        </a>
+        {featuredMusique.data.sheet && (
+          <a
+            href={featuredMusique.data.sheet}
+            download
+            class="inline-flex shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium hover:bg-white/10"
+          >
+            Partition PDF ↓
+          </a>
+        )}
       </BentoCard>
     </section>
   )}

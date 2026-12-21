@@ -5,7 +5,12 @@ featured: true
 dateDebut: "05/12/2024"
 dateFin: "06/12/2024"
 tags: ["Web", "Nuit de l'Info"]
-members: ["untypequicode", "pierrelahaye", "glagolem", "PGII33", "Vincentcestmoi"]
+stack:
+  langages: ["HTML", "CSS", "JavaScript"]
+  technologies: ["Git", "GitHub"]
+  competences:
+    web: ["Développement Web", "Travail en équipe"]
+members: ["Ethan FACCA", "pierrelahaye", "glagolem", "Micky MARI", "Vincent BRUNEAU"]
 link: "https://divequest.untypequicode.fr/"
 cover: "../../assets/projets/dive-quest/cover.png"
 galerie:

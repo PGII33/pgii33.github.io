@@ -1,60 +1,335 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BentoCard from '../components/BentoCard.astro';
+
+const allProjets = await getCollection('projets');
+const allMusiques = await getCollection('musiques');
+
+// Extraction automatique et dédoublonnée depuis la propriété "stack" des projets
+const langagesSet = new Set<string>();
+const technologiesSet = new Set<string>();
+const domainesSets = {
+  web: new Set<string>(),
+  optimisation: new Set<string>(),
+  ia: new Set<string>(),
+  logiciel: new Set<string>(),
+};
+
+for (const projet of allProjets) {
+  projet.data.stack.langages.forEach((item) => langagesSet.add(item));
+  projet.data.stack.technologies.forEach((item) => technologiesSet.add(item));
+  projet.data.stack.competences.web.forEach((item) => domainesSets.web.add(item));
+  projet.data.stack.competences.optimisation.forEach((item) =>
+    domainesSets.optimisation.add(item)
+  );
+  projet.data.stack.competences.ia.forEach((item) => domainesSets.ia.add(item));
+  projet.data.stack.competences.logiciel.forEach((item) =>
+    domainesSets.logiciel.add(item)
+  );
+}
+
+const sortAlpha = (set: Set<string>) =>
+  Array.from(set).sort((a, b) => a.localeCompare(b, 'fr'));
+
+const langages = sortAlpha(langagesSet);
+const technologies = sortAlpha(technologiesSet);
+
+const domainesGroups = [
+  { label: 'Web', items: sortAlpha(domainesSets.web) },
+  { label: 'Optimisation', items: sortAlpha(domainesSets.optimisation) },
+  { label: 'IA', items: sortAlpha(domainesSets.ia) },
+  { label: 'Logiciel', items: sortAlpha(domainesSets.logiciel) },
+].filter((group) => group.items.length > 0);
+
+const musiqueItems = ['Composition', 'Transcription PDF', 'Piano / MAO'];
+
+const enBref = [
+  { label: 'Projets', value: allProjets.length },
+  { label: 'Musiques', value: allMusiques.length },
+];
+
+const contacts = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/PGII33',
+    handle: '@PGII33',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/micky-mari/',
+    handle: 'Micky MARI',
+  },
+  {
+    label: 'Email',
+    href: 'mailto:micky.mari@etu.u-bordeaux.fr',
+    handle: 'micky.mari@etu.u-bordeaux.fr',
+  },
+];
+
+const parcours = [
+  {
+    periode: '2025 — Présent',
+    titre: 'M1 CMI OSIA — Parcours Optimisation (Master ROAD)',
+    lieu: 'Université de Bordeaux',
+    description:
+      'Recherche opérationnelle, modélisation mathématique, optimisation combinatoire et génie logiciel.',
+  },
+  {
+    periode: '2024 — 2025',
+    titre: 'Échange universitaire — Suède',
+    lieu: 'Mobilité internationale (CMI)',
+    description:
+      'Semestre / année d’échange en informatique et mathématiques appliquées dans le cadre du cursus CMI.',
+  },
+  {
+    periode: '2022 — 2025',
+    titre: 'Licence Informatique — Complément CMI',
+    lieu: 'Université de Bordeaux',
+    description:
+      'Algorithmique avancée, structures de données, graphes, programmation C++ / Python et projets en équipe.',
+  },
+];
 ---
 
 <BaseLayout title="À propos — Micky MARI">
-  <h1 class="mb-8 text-3xl font-bold tracking-tight">À propos</h1>
+  <div class="mb-3.5 flex flex-col justify-between gap-1 sm:flex-row sm:items-end">
+    <div>
+      <span class="font-mono text-[10px] uppercase tracking-wider text-accent">Profil</span>
+      <h1 class="text-2xl font-bold tracking-tight">À propos</h1>
+    </div>
+    <p class="text-xs text-text-muted">
+      Parcours, compétences techniques, passions et contacts de Micky MARI.
+    </p>
+  </div>
 
-  <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-    <BentoCard class="p-6 md:col-span-2">
-      <h2 class="text-lg font-semibold text-accent">Qui suis-je ?</h2>
-      <p class="mt-3 leading-relaxed text-text-muted">
-        Salut, je suis Micky MARI actuellement en CMI OSIA à l'Université de Bordeaux.
-        J'aime apprendre de nouvelles choses et développer des projets seul et avec mes amis.
+  <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
+    <!-- Ligne 1 : Hero compact (Qui suis-je ? + En bref + Contacts) -->
+    <BentoCard class="p-4 sm:px-5 sm:py-4 lg:col-span-12">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center">
+        <!-- Gauche : Bio + boutons -->
+        <div class="lg:col-span-7">
+          <h2 class="mb-1.5 text-sm font-semibold text-text-primary">Qui suis-je ?</h2>
+          <div class="space-y-1.5 text-[13px] leading-snug text-text-muted">
+            <p>
+              Je m’appelle <strong class="font-medium text-text-primary">Micky MARI</strong>, étudiant en{' '}
+              <span class="text-text-primary">M1 CMI OSIA (parcours Optimisation, Master ROAD)</span> à
+              l’Université de Bordeaux. Je m’intéresse particulièrement à l’optimisation, à la modélisation
+              mathématique et au développement logiciel.
+            </p>
+            <p>
+              J’aime particulièrement la recherche et l’implémentation de solutions face à des problèmes.
+              J’accorde aussi beaucoup de place à la création de jeux vidéo et à la composition musicale.
+            </p>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a
+              href="/projets"
+              class="inline-flex items-center justify-center rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white transition hover:bg-accent/90"
+            >
+              Explorer mes projets →
+            </a>
+            <a
+              href="/musiques"
+              class="inline-flex items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-3 py-1.5 text-xs font-medium text-text-primary transition hover:bg-white/10"
+            >
+              Écouter mes musiques
+            </a>
+          </div>
+        </div>
+
+        <!-- Droite : En bref (2 stats) + Contacts -->
+        <div class="space-y-3 border-t border-border-subtle pt-3 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+          <div>
+            <h3 class="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+              En bref
+            </h3>
+            <div class="grid grid-cols-2 gap-2">
+              {enBref.map((stat) => (
+                <div class="rounded-lg border border-border-subtle bg-white/5 px-3 py-1.5 text-center">
+                  <p class="font-mono text-lg font-bold leading-tight text-text-primary">{stat.value}</p>
+                  <p class="text-[10px] text-text-muted">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+              Contacts
+            </h3>
+            <div class="flex flex-wrap gap-1.5">
+              {contacts.map((contact) => (
+                <a
+                  href={contact.href}
+                  target={contact.href.startsWith('http') ? '_blank' : undefined}
+                  rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 text-[11px] text-text-primary transition hover:border-accent/50 hover:bg-accent/10"
+                >
+                  <span class="font-medium">{contact.label}</span>
+                  <span class="font-mono text-[10px] text-text-muted">{contact.handle}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </BentoCard>
+
+    <!-- Ligne 2 : 3 cartes pôles ultra-compactes avec icônes -->
+    <BentoCard class="p-3.5 lg:col-span-4">
+      <div class="mb-1 flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-border-subtle bg-white/5 text-accent">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3m-3-9l-2 12" />
+          </svg>
+        </span>
+        <h2 class="text-sm font-semibold text-text-primary">Dév & Opti</h2>
+      </div>
+      <p class="text-[11px] leading-snug text-text-muted">
+        Chercher, modéliser et implémenter des solutions efficaces par le code.
       </p>
     </BentoCard>
 
-    <BentoCard class="p-6">
-      <h2 class="text-lg font-semibold text-accent">Passions</h2>
-      <ul class="mt-3 space-y-2 text-sm text-text-primary">
-        <li>💻 Développement</li>
-        <li>🎵 Musique</li>
-        <li>🎮 Jeux vidéos</li>
-      </ul>
-    </BentoCard>
-
-    <BentoCard class="p-6 md:col-span-2">
-      <h2 class="text-lg font-semibold text-accent">Des conseils ?</h2>
-      <p class="mt-3 leading-relaxed text-text-muted">
-        Vous êtes expérimenté dans le développement, la musique ou les jeux vidéo ? J'aimerais
-        beaucoup avoir votre avis et vos conseils sur mes projets. N'hésitez pas à me contacter à{' '}
-        <a href="mailto:micky.sg.mari@gmail.com" class="text-text-primary underline hover:text-accent">
-          micky.sg.mari@gmail.com
-        </a>{' '}
-        pour échanger et partager votre expertise !
+    <BentoCard class="p-3.5 lg:col-span-4">
+      <div class="mb-1 flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-border-subtle bg-white/5 text-accent">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l11-2v12M9 18a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm11-2a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+          </svg>
+        </span>
+        <h2 class="text-sm font-semibold text-text-primary">Musique</h2>
+      </div>
+      <p class="text-[11px] leading-snug text-text-muted">
+        Composer au piano / MAO et transcrire mes morceaux sous forme de partitions PDF.
       </p>
     </BentoCard>
 
-    <BentoCard class="p-6">
-      <h2 class="text-lg font-semibold text-accent">Contacts</h2>
-      <ul class="mt-3 space-y-3 text-sm">
-        <li>
-          <a href="https://github.com/pgii33" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary">
-            GitHub — PGII33
-          </a>
-        </li>
-        <li>
-          <a href="mailto:micky.sg.mari@gmail.com" class="text-text-muted hover:text-text-primary">
-            micky.sg.mari@gmail.com
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/micky-mari/" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary">
-            LinkedIn — micky mari
-          </a>
-        </li>
-      </ul>
+    <BentoCard class="p-3.5 lg:col-span-4">
+      <div class="mb-1 flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-border-subtle bg-white/5 text-accent">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h4m-2-2v4m7-1h.01M17 11h.01M7 6h10a5 5 0 014.9 6l-.7 3.5a2.5 2.5 0 01-4.3 1.2l-1.9-2.2H9l-1.9 2.2a2.5 2.5 0 01-4.3-1.2L2.1 12A5 5 0 017 6z" />
+          </svg>
+        </span>
+        <h2 class="text-sm font-semibold text-text-primary">Jeux Vidéo</h2>
+      </div>
+      <p class="text-[11px] leading-snug text-text-muted">
+        Concevoir des mécaniques de jeu, des prototypes rapides et des jeux de stratégie.
+      </p>
+    </BentoCard>
+
+    <!-- Ligne 3 gauche : Parcours (avec Suède) + Échanger -->
+    <div class="flex flex-col gap-3.5 lg:col-span-6">
+      <BentoCard class="flex-1 p-4">
+        <h2 class="mb-2.5 text-sm font-semibold text-text-primary">Parcours</h2>
+        <ol class="relative space-y-2.5 border-l border-border-subtle pl-4">
+          {parcours.map((etape) => (
+            <li class="relative">
+              <span class="absolute -left-[21px] top-1 h-2 w-2 rounded-full border-2 border-bg-card bg-accent"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2">
+                <h3 class="text-xs font-semibold text-text-primary">{etape.titre}</h3>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-accent">
+                  {etape.periode}
+                </span>
+              </div>
+              <p class="text-[10px] text-text-muted">{etape.lieu}</p>
+              <p class="mt-0.5 text-[11px] leading-snug text-text-muted">{etape.description}</p>
+            </li>
+          ))}
+        </ol>
+      </BentoCard>
+
+      <BentoCard class="p-3.5">
+        <h2 class="mb-1 text-sm font-semibold text-text-primary">Échanger</h2>
+        <p class="text-[11px] leading-snug text-text-muted">
+          Vous êtes expérimenté dans le développement, l’optimisation, la musique ou les jeux vidéo ?
+          J’aimerais beaucoup avoir votre avis et vos conseils sur mes projets. N’hésitez pas à me
+          contacter à{' '}
+          <a
+            href="mailto:micky.mari@etu.u-bordeaux.fr"
+            class="font-medium text-accent hover:underline"
+          >
+            micky.mari@etu.u-bordeaux.fr
+          </a>{' '}
+          pour échanger !
+        </p>
+      </BentoCard>
+    </div>
+
+    <!-- Ligne 3 droite : Stack & Domaines compact -->
+    <BentoCard class="p-4 lg:col-span-6">
+      <h2 class="mb-2.5 text-sm font-semibold text-text-primary">Stack & Domaines</h2>
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {langages.length > 0 && (
+            <div>
+              <h3 class="mb-1 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                Langages
+              </h3>
+              <div class="flex flex-wrap gap-1">
+                {langages.map((item) => (
+                  <span class="rounded border border-border-subtle bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-text-primary transition hover:border-accent/40 hover:bg-accent/10">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {technologies.length > 0 && (
+            <div>
+              <h3 class="mb-1 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                Outils
+              </h3>
+              <div class="flex flex-wrap gap-1">
+                {technologies.map((item) => (
+                  <span class="rounded border border-border-subtle bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-text-primary transition hover:border-accent/40 hover:bg-accent/10">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <h3 class="mb-1 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+              Musique
+            </h3>
+            <div class="flex flex-wrap gap-1">
+              {musiqueItems.map((item) => (
+                <span class="rounded border border-border-subtle bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-text-primary transition hover:border-accent/40 hover:bg-accent/10">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {domainesGroups.length > 0 && (
+          <div class="border-t border-border-subtle pt-2.5">
+            <h3 class="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-text-muted">
+              Domaines
+            </h3>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {domainesGroups.map((domaine) => (
+                <div class="rounded-lg border border-border-subtle bg-white/[0.02] p-2">
+                  <h4 class="mb-1 font-mono text-[10px] font-medium text-accent">
+                    {domaine.label}
+                  </h4>
+                  <div class="flex flex-wrap gap-1">
+                    {domaine.items.map((item) => (
+                      <span class="rounded border border-border-subtle bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-text-primary transition hover:border-accent/40 hover:bg-accent/10">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </BentoCard>
   </div>
 </BaseLayout>

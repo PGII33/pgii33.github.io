@@ -15,7 +15,31 @@ export async function getStaticPaths() {
 
 const { projet } = Astro.props;
 const { Content } = await render(projet);
-const { titre, category, dateDebut, dateFin, members, link, tags, cover, galerie } = projet.data;
+const { titre, category, dateDebut, dateFin, members, link, tags, stack, cover, galerie } = projet.data;
+
+// Normalise les identifiants (minuscules + espaces remplacés par des tirets)
+const normalizeId = (str: string) => str.trim().toLowerCase().replace(/\s+/g, '-');
+
+// Chargement de l'annuaire des collaborateurs
+const allCollaborateurs = await getCollection('collaborateurs');
+const collabMap = new Map(
+  allCollaborateurs.map((c) => [normalizeId(c.id), c.data])
+);
+
+const resolvedMembers = members.map((raw) => {
+  // Sépare "PGII33 (dev)" -> pseudo: "PGII33", role: "dev"
+  const match = raw.match(/^(.+?)\s*\((.+)\)$/);
+  const pseudo = (match ? match[1] : raw).trim();
+  const role = match ? match[2].trim() : null;
+  const profile = collabMap.get(normalizeId(pseudo));
+
+  return {
+    pseudo,
+    role,
+    displayName: profile?.nom ?? pseudo,
+    liens: profile?.liens ?? [],
+  };
+});
 
 const categoryMeta = {
   pro: {
@@ -92,11 +116,47 @@ const categoryMeta = {
           </div>
         )}
 
-        {members.length > 0 && (
+        {(stack.langages.length > 0 || stack.technologies.length > 0 || stack.competences.length > 0) && (
+          <div class="space-y-3">
+            <p class="text-xs text-text-muted">Stack & Compétences</p>
+            <div class="flex flex-wrap gap-1.5">
+              {[...stack.langages, ...stack.technologies, ...stack.competences].map((item) => (
+                <span class="rounded-md border border-border-subtle bg-white/5 px-2 py-0.5 font-mono text-[11px] text-text-primary">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {resolvedMembers.length > 0 && (
           <div>
             <p class="text-xs text-text-muted">Membres</p>
-            <ul class="mt-1 space-y-1 text-sm text-text-primary">
-              {members.map((m) => <li>{m}</li>)}
+            <ul class="mt-2 space-y-2.5 text-sm">
+              {resolvedMembers.map((member) => (
+                <li class="rounded-lg border border-border-subtle bg-white/[0.02] p-2.5">
+                  <div class="flex flex-wrap items-baseline justify-between gap-1.5">
+                    <span class="font-medium text-text-primary">{member.displayName}</span>
+                    {member.role && (
+                      <span class="font-mono text-[11px] text-text-muted">{member.role}</span>
+                    )}
+                  </div>
+                  {member.liens.length > 0 && (
+                    <div class="mt-1.5 flex flex-wrap gap-1.5">
+                      {member.liens.map((lien) => (
+                        <a
+                          href={lien.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="rounded border border-border-subtle bg-white/5 px-2 py-0.5 font-mono text-[10px] text-text-muted transition hover:border-accent/50 hover:text-accent"
+                        >
+                          {lien.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         )}

@@ -1,18 +1,23 @@
 ---
 titre: "Bublo"
-category: "independant"
+category: "pro"
 featured: false
 dateDebut: "24/01/2025"
 dateFin: "26/01/2025"
 tags: ["Jeu vidéo", "Global Game Jam"]
+stack:
+  langages: []
+  technologies: ["Git", "GitHub"]
+  competences:
+    logiciel: ["Game Design", "Prototypage rapide", "Travail en équipe"]
 members:
-  - "untypequicode"
+  - "Ethan FACCA"
   - "bluyou"
-  - "Vincentcestmoi"
-  - "PGII33"
+  - "Vincent BRUNEAU"
+  - "Micky MARI"
   - "mr-white-r"
   - "zaofromage"
-  - "lulu-froid"
+  - "Lucien GLASSON"
   - "glagolem"
 link: ""
 cover: "../../assets/projets/bublo/cover.png"

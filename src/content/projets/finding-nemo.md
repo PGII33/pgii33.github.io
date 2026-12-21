@@ -5,7 +5,12 @@ featured: false
 dateDebut: "20/02/2024"
 dateFin: "03/06/2024"
 tags: ["Algorithmique", "Optimisation"]
-members: ["PGII33", "untypequicode", "quentin-msns"]
+stack:
+  langages: ["C++"]
+  technologies: ["Git", "GitHub"]
+  competences:
+    optimisation: ["Algorithmique", "Optimisation"]
+members: ["Micky MARI", "Ethan FACCA", "quentin-msns"]
 link: "https://github.com/untypequicode/finding-nemo"
 galerie: []
 ---

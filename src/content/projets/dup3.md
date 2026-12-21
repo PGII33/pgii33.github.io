@@ -5,7 +5,12 @@ featured: false
 dateDebut: "04/12/2025"
 dateFin: "05/12/2025"
 tags: ["Web", "Nuit de l'Info"]
-members: ["PGII33", "YarkioL", "JOUSON-Mathis"]
+stack:
+  langages: ["HTML", "CSS", "JavaScript"]
+  technologies: ["Git", "GitHub"]
+  competences:
+    web: ["Développement Web", "Travail en équipe"]
+members: ["Micky MARI", "YarkioL", "Mathis JOUSON"]
 link: "https://dup3-ndi.github.io/dup3/"
 cover: "../../assets/projets/dup3/cover.png"
 galerie: []

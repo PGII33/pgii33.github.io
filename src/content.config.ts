@@ -11,6 +11,25 @@ const projets = defineCollection({
       dateDebut: z.string().optional(),
       dateFin: z.string().optional(),
       tags: z.array(z.string()).default([]),
+      // Catégories dédiées pour alimenter automatiquement "Stack & Domaines" dans À propos
+      stack: z
+        .object({
+          langages: z.array(z.string()).default([]),
+          technologies: z.array(z.string()).default([]),
+          competences: z
+            .object({
+              web: z.array(z.string()).default([]),
+              optimisation: z.array(z.string()).default([]),
+              ia: z.array(z.string()).default([]),
+              logiciel: z.array(z.string()).default([]),
+            })
+            .default({ web: [], optimisation: [], ia: [], logiciel: [] }),
+        })
+        .default({
+          langages: [],
+          technologies: [],
+          competences: { web: [], optimisation: [], ia: [], logiciel: [] },
+        }),
       members: z.array(z.string()).default([]),
       link: z.string().optional(),
       cover: image().optional(),
@@ -37,4 +56,19 @@ const musiques = defineCollection({
   }),
 });
 
-export const collections = { projets, musiques };
+const collaborateurs = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/collaborateurs' }),
+  schema: z.object({
+    nom: z.string(),
+    liens: z
+      .array(
+        z.object({
+          label: z.string(), // ex: "GitHub", "LinkedIn", "VGen", "Instagram"
+          url: z.string().url(),
+        })
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { projets, musiques, collaborateurs };

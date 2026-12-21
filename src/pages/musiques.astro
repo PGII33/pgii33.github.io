@@ -29,9 +29,11 @@ const featured = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
       <div class="space-y-3">
         <a
           id="featured-track-sheet"
-          href={featured.data.sheet}
+          href={featured.data.sheet ?? '#'}
           download
-          class="inline-flex w-full items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium transition hover:bg-white/10"
+          class={`inline-flex w-full items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium transition hover:bg-white/10 ${
+            featured.data.sheet ? '' : 'hidden'
+          }`}
         >
           Télécharger la partition (PDF) ↓
         </a>
@@ -57,18 +59,20 @@ const featured = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
                 data-audio-src={track.data.audio}
                 data-audio-title={track.data.titre}
                 data-audio-author={track.data.author}
-                data-audio-sheet={track.data.sheet}
-                class="rounded-md border border-border-subtle px-3 py-1.5 text-xs font-medium text-text-primary transition hover:border-accent/50 hover:text-accent"
+                data-audio-sheet={track.data.sheet ?? ''}
+                class="track-play-btn rounded-md border border-border-subtle px-3 py-1.5 text-xs font-medium text-text-primary transition hover:border-accent/50 hover:text-accent"
               >
                 ▶ Écouter
               </button>
-              <a
-                href={track.data.sheet}
-                download
-                class="rounded-md bg-white/5 px-3 py-1.5 text-xs font-medium text-text-muted transition hover:bg-white/10 hover:text-text-primary"
-              >
-                PDF ↓
-              </a>
+              {track.data.sheet && (
+                <a
+                  href={track.data.sheet}
+                  download
+                  class="rounded-md bg-white/5 px-3 py-1.5 text-xs font-medium text-text-muted transition hover:bg-white/10 hover:text-text-primary"
+                >
+                  PDF ↓
+                </a>
+              )}
             </div>
           </li>
         ))}
@@ -76,3 +80,34 @@ const featured = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
     </BentoCard>
   </div>
 </BaseLayout>
+
+<script>
+  const titleEl = document.getElementById('featured-track-title');
+  const authorEl = document.getElementById('featured-track-author');
+  const sheetEl = document.getElementById('featured-track-sheet') as HTMLAnchorElement | null;
+  const audioEl = document.querySelector('audio');
+
+  document.querySelectorAll<HTMLButtonElement>('.track-play-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const { audioSrc, audioTitle, audioAuthor, audioSheet } = btn.dataset;
+
+      if (titleEl && audioTitle) titleEl.textContent = audioTitle;
+      if (authorEl && audioAuthor) authorEl.textContent = `par ${audioAuthor}`;
+
+      if (sheetEl) {
+        if (audioSheet) {
+          sheetEl.href = audioSheet;
+          sheetEl.classList.remove('hidden');
+        } else {
+          sheetEl.classList.add('hidden');
+        }
+      }
+
+      if (audioEl && audioSrc) {
+        audioEl.src = audioSrc;
+        audioEl.load();
+        audioEl.play().catch(() => {});
+      }
+    });
+  });
+</script>

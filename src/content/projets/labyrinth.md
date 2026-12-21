@@ -5,7 +5,12 @@ featured: false
 dateDebut: "18/09/2024"
 dateFin: "14/03/2025"
 tags: ["Algorithmique", "Université"]
-members: ["PGII33", "Vincentcestmoi", "AnMi79"]
+stack:
+  langages: ["C++"]
+  technologies: ["Git", "GitHub"]
+  competences:
+    optimisation: ["Algorithmique", "Structures de données", "Graphes"]
+members: ["Micky MARI", "Vincent BRUNEAU", "Anna MIELCAREK"]
 link: "https://github.com/Universite-de-Bordeaux/labyrinth"
 cover: "../../assets/projets/labyrinth/cover.png"
 galerie:
