@@ -1,15 +1,17 @@
 ---
 titre: "Bublo"
-category: "pro"
+category: "independant"
 featured: false
 dateDebut: "24/01/2025"
 dateFin: "26/01/2025"
-tags: ["Jeu vidéo", "Global Game Jam"]
+tags: ["Global Game Jam", "Jeu vidéo", "Platformer"]
 stack:
   langages: []
   technologies: ["Git", "GitHub"]
   competences:
-    logiciel: ["Game Design", "Prototypage rapide", "Travail en équipe"]
+    logiciel:
+      - "Unreal Engine"
+      - "Blueprints"
 members:
   - "Ethan FACCA"
   - "bluyou"
@@ -28,6 +30,6 @@ galerie:
     alt: "Niveau"
 ---
 
-Bublo est un platformer dans lequel vous devez, à l'aide de ventilateurs, guider une bulle vers la sortie d'un labyrinthe.
+Bublo est un jeu de plateforme réalisé dans le cadre de la Global Game Jam 2025, dans lequel le joueur doit guider une bulle vers la sortie d'un labyrinthe à l'aide de ventilateurs.
 
-Utilisez la touche `Espace` pour changer et placer des ventilateurs, ou suivre passivement la bulle. Lorsque vous ne suivez pas la bulle, vous vous déplacez à l'aide des touches `ZQSD`, orientez votre ventilateur avec les touches `A` et `E` ou la molette de la souris, et le placez avec le clic droit.
+Sur ce projet développé sous Unreal Engine (Blueprints), j'ai occupé le rôle de level designer et j'ai composé une bande originale au piano, ensuite remixée par un autre membre de l'équipe avant d'être intégrée au jeu.

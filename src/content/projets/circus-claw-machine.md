@@ -1,15 +1,17 @@
 ---
 titre: "Circus Claw Machine"
-category: "pro"
+category: "independant"
 featured: false
 dateDebut: "26/01/2024"
 dateFin: "28/01/2024"
-tags: ["Jeu vidéo", "Global Game Jam"]
+tags: ["Global Game Jam", "Jeu vidéo", "Platformer"]
 stack:
   langages: []
   technologies: ["Git", "GitHub"]
   competences:
-    logiciel: ["Game Design", "Prototypage rapide", "Travail en équipe"]
+    logiciel:
+      - "Unreal Engine"
+      - "Blueprints"
 members: ["bluyou", "Ethan FACCA", "Micky MARI", "mr-white-r"]
 link: ""
 cover: "../../assets/projets/circus-claw-machine/cover.png"
@@ -28,6 +30,6 @@ galerie:
     alt: "Niveau avec chaussures de clowns"
 ---
 
-Dans le cadre de la « Global Game Jam 2024 », *The Circus Claw Machine* est un jeu de plateforme qui comprend un réglage dans le menu Jeux.
+Réalisé dans le cadre de la Global Game Jam 2024, *The Circus Claw Machine* est un jeu de plateforme développé sous Unreal Engine (Blueprints) avec une mécanique originale de machine à pince dès le lancement de la partie.
 
-Pour lancer le jeu, il faut aussi réussir à prendre les bons éléments de la machine à pince. Attention, choisir certaines orbes pourrait rendre votre aventure plus compliqué
+Pour débuter l'aventure, le joueur doit attraper les bons éléments dans la machine à pince afin de paramétrer sa partie : certaines orbes choisies peuvent ainsi rendre la progression plus compliquée. Sur ce projet, j'ai assuré la conception des niveaux (level design).
