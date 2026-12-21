@@ -6,7 +6,6 @@ import AudioPlayer from '../components/AudioPlayer.astro';
 
 const allMusiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
 const featured = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
-const library = allMusiques.filter((m) => m.id !== featured.id);
 ---
 
 <BaseLayout title="Musiques & Partitions — Micky MARI">
@@ -46,7 +45,7 @@ const library = allMusiques.filter((m) => m.id !== featured.id);
     <BentoCard class="p-6 lg:col-span-7">
       <h2 class="mb-4 text-lg font-semibold">Bibliothèque & Transcriptions</h2>
       <ul class="divide-y divide-border-subtle">
-        {library.map((track) => (
+        {allMusiques.map((track) => (
           <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p class="font-medium text-text-primary">{track.data.titre}</p>
