@@ -16,6 +16,21 @@ export async function getStaticPaths() {
 const { projet } = Astro.props;
 const { Content } = await render(projet);
 const { titre, category, dateDebut, dateFin, members, link, tags, cover, galerie } = projet.data;
+
+const categoryMeta = {
+  pro: {
+    label: 'Projet Pro',
+    classes: 'border-accent/40 bg-accent/10 text-accent',
+  },
+  academique: {
+    label: 'Projet Académique',
+    classes: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-400',
+  },
+  independant: {
+    label: 'Projet Indépendant',
+    classes: 'border-border-subtle bg-white/5 text-text-muted',
+  },
+}[category];
 ---
 
 <BaseLayout title={`${titre} — Micky MARI`}>
@@ -25,14 +40,8 @@ const { titre, category, dateDebut, dateFin, members, link, tags, cover, galerie
 
   <div class="mt-4 flex flex-wrap items-center gap-3">
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{titre}</h1>
-    <span
-      class={`rounded-full border px-3 py-0.5 font-mono text-xs uppercase ${
-        category === 'pro'
-          ? 'border-accent/40 bg-accent/10 text-accent'
-          : 'border-border-subtle bg-white/5 text-text-muted'
-      }`}
-    >
-      {category === 'pro' ? 'Projet Pro' : 'Projet Perso'}
+    <span class={`rounded-full border px-3 py-0.5 font-mono text-xs uppercase ${categoryMeta.classes}`}>
+      {categoryMeta.label}
     </span>
   </div>
 

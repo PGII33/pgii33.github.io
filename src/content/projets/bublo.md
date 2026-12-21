@@ -1,6 +1,6 @@
 ---
 titre: "Bublo"
-category: "pro"
+category: "independant"
 featured: false
 dateDebut: "24/01/2025"
 dateFin: "26/01/2025"

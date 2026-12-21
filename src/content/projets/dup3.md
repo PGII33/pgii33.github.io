@@ -1,6 +1,6 @@
 ---
 titre: "dup3"
-category: "pro"
+category: "independant"
 featured: false
 dateDebut: "04/12/2025"
 dateFin: "05/12/2025"

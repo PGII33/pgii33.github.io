@@ -1,6 +1,6 @@
 ---
 titre: "Finding Nemo"
-category: "pro"
+category: "academique"
 featured: false
 dateDebut: "20/02/2024"
 dateFin: "03/06/2024"

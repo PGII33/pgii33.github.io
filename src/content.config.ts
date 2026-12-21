@@ -6,7 +6,7 @@ const projets = defineCollection({
   schema: ({ image }) =>
     z.object({
       titre: z.string(),
-      category: z.enum(['pro', 'perso']).default('perso'),
+      category: z.enum(['pro', 'academique', 'independant']).default('independant'),
       featured: z.boolean().default(false),
       dateDebut: z.string().optional(),
       dateFin: z.string().optional(),

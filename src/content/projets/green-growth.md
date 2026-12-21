@@ -1,6 +1,6 @@
 ---
 titre: "Green Growth"
-category: "perso"
+category: "independant"
 featured: false
 dateDebut: "07/12/2023"
 dateFin: "08/12/2023"

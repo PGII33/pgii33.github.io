@@ -1,6 +1,6 @@
 ---
 titre: "HexMaster"
-category: "perso"
+category: "independant"
 featured: false
 dateDebut: "29/08/2025"
 dateFin: "13/03/2026"
@@ -8,7 +8,7 @@ tags: ["Jeu vidéo", "Stratégie"]
 members:
   - "PGII33 (dev)"
   - "JOUSON-Mathis (contributeur)"
-  - "Vincentcestmoi (contributeurs)"
+  - "Vincentcestmoi (contributeur)"
   - "Anaëlle (FAN)"
 link: "https://github.com/PGII33/HexMaster/releases"
 cover: "../../assets/projets/hexmaster/cover.png"

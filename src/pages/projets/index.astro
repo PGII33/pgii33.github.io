@@ -4,48 +4,65 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 
 const allProjets = await getCollection('projets');
-const projetsPro = allProjets.filter((p) => p.data.category === 'pro');
-const projetsPerso = allProjets.filter((p) => p.data.category === 'perso');
+
+const categories = [
+  {
+    id: 'pro',
+    label: 'Projets Pro',
+    dotClass: 'bg-accent',
+    items: allProjets.filter((p) => p.data.category === 'pro'),
+  },
+  {
+    id: 'academique',
+    label: 'Projets Académiques',
+    dotClass: 'bg-emerald-400',
+    items: allProjets.filter((p) => p.data.category === 'academique'),
+  },
+  {
+    id: 'independant',
+    label: 'Projets Indépendants',
+    dotClass: 'bg-white/30',
+    items: allProjets.filter((p) => p.data.category === 'independant'),
+  },
+].filter((cat) => cat.items.length > 0);
 ---
 
 <BaseLayout title="Projets — Micky MARI">
   <h1 class="text-3xl font-bold tracking-tight">Projets</h1>
-  <p class="mt-2 text-text-muted">Sélection de projets pro et de projets perso.</p>
+  <p class="mt-2 text-text-muted">Sélection de projets professionnels, académiques et indépendants.</p>
 
-  <!-- Filtres -->
-  <div class="mt-6 flex flex-wrap gap-2" role="tablist">
-    <button data-filter="all" class="filter-btn rounded-full border border-accent bg-accent/15 px-4 py-1.5 text-sm font-medium text-accent">
-      Tous
-    </button>
-    <button data-filter="pro" class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary">
-      Projets Pro ({projetsPro.length})
-    </button>
-    <button data-filter="perso" class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary">
-      Projets Perso ({projetsPerso.length})
-    </button>
-  </div>
-
-  <!-- Section Pro -->
-  <section data-section="pro" class="mt-10">
-    <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
-      <span class="h-4 w-1 rounded-full bg-accent"></span>
-      Projets Pro
-    </h2>
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {projetsPro.map((projet) => <ProjectCard projet={projet} />)}
+  <!-- Filtres (affichés uniquement pour les catégories non vides) -->
+  {categories.length > 0 && (
+    <div class="mt-6 flex flex-wrap gap-2" role="tablist">
+      <button
+        data-filter="all"
+        class="filter-btn rounded-full border border-accent bg-accent/15 px-4 py-1.5 text-sm font-medium text-accent"
+      >
+        Tous ({allProjets.length})
+      </button>
+      {categories.map((cat) => (
+        <button
+          data-filter={cat.id}
+          class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary"
+        >
+          {cat.label} ({cat.items.length})
+        </button>
+      ))}
     </div>
-  </section>
+  )}
 
-  <!-- Section Perso -->
-  <section data-section="perso" class="mt-12">
-    <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
-      <span class="h-4 w-1 rounded-full bg-white/30"></span>
-      Projets Perso
-    </h2>
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {projetsPerso.map((projet) => <ProjectCard projet={projet} compact />)}
-    </div>
-  </section>
+  <!-- Sections de projets (affichage identique pour toutes les catégories) -->
+  {categories.map((cat) => (
+    <section data-section={cat.id} class="mt-12 first:mt-10">
+      <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
+        <span class={`h-4 w-1 rounded-full ${cat.dotClass}`}></span>
+        {cat.label}
+      </h2>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {cat.items.map((projet) => <ProjectCard projet={projet} />)}
+      </div>
+    </section>
+  ))}
 
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');

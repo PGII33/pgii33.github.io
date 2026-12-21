@@ -1,6 +1,6 @@
 ---
 titre: "Dive Quest"
-category: "perso"
+category: "independant"
 featured: true
 dateDebut: "05/12/2024"
 dateFin: "06/12/2024"

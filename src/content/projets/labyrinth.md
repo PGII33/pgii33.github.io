@@ -1,6 +1,6 @@
 ---
 titre: "Labyrinth"
-category: "pro"
+category: "academique"
 featured: false
 dateDebut: "18/09/2024"
 dateFin: "14/03/2025"
