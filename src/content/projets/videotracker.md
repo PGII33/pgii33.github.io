@@ -11,7 +11,7 @@ stack:
   competences:
     logiciel: ["Tkinter", "OpenCV"]
 members: ["Micky MARI", "Ethan FACCA", "Vincent BRUNEAU"]
-link: ""
+link: "https://gitlab.emi.u-bordeaux.fr/etfacca/videotracker_g8"
 cover: "../../assets/projets/videotracker/cover.png"
 galerie:
   - src: "../../assets/projets/videotracker/cover.png"
@@ -27,3 +27,5 @@ VideoTracker est une application de pointage vidéo pour les TP de physique. On 
 Les mesures s'affichent sous forme de graphes (position et vitesse) et s'exportent en CSV.
 
 Sur ce projet à trois, je me suis chargé du module vidéo (lecture avec OpenCV, mise à l'échelle, gestion du temps) et de l'intégration continue. Ethan a réalisé l'essentiel de l'interface et du contrôleur, et Vincent la plupart des tests.
+
+Le dépôt est sur le GitLab de l'université : le lien demande une connexion.

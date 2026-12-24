@@ -12,7 +12,7 @@ stack:
     web: ["WebAssembly (Emscripten)"]
     logiciel: ["SDL2"]
 members: ["Micky MARI", "Aloyse ARNAUD", "Mahe Courdurie"]
-link: ""
+link: "https://gitlab.emi.u-bordeaux.fr/pt2/backup/2024-2025/net-d22"
 cover: "../../assets/projets/net/cover.png"
 galerie:
   - src: "../../assets/projets/net/cover.png"
@@ -28,3 +28,5 @@ Net est un jeu de puzzle : il faut tourner les pièces d'une grille d'un quart d
 Une même bibliothèque de jeu alimente une version terminal, une version graphique en SDL2 et une version web compilée en WebAssembly. On peut annuler et refaire ses coups, sauvegarder, générer une grille aléatoire ou demander la solution.
 
 J'ai écrit l'essentiel du solveur, un retour sur trace qui élague les orientations incompatibles et compte les solutions, ainsi que du générateur de grilles. J'ai aussi réalisé une bonne partie de l'affichage SDL2 et du JavaScript de la version web.
+
+Le dépôt est sur le GitLab de l'université : le lien demande une connexion.
