@@ -4,13 +4,11 @@ category: "independant"
 featured: false
 dateDebut: "07/12/2023"
 dateFin: "08/12/2023"
-tags: ["Web", "Nuit de l'Info"]
+tags: ["Web", "Nuit de l'Info", "Environnement", "Travail en équipe"]
 stack:
   langages: ["HTML", "CSS", "JavaScript"]
   technologies: ["Git", "GitHub"]
-  competences:
-    web: ["Développement Web", "Travail en équipe"]
-members: ["Ethan FACCA", "Ciremy0", "Micky MARI", "Noruaric", "Vincent BRUNEAU"]
+members: ["Ethan FACCA", "Ciremy0", "Micky MARI", "Noruaric", "Vincent BRUNEAU (textes)"]
 link: "https://green-growth.untypequicode.fr/"
 cover: "../../assets/projets/green-growth/cover.webp"
 galerie:
@@ -23,3 +21,5 @@ galerie:
 Green Growth est un site web réalisé durant la Nuit de l'Info 2023 en 16h32 par notre équipe de cinq membres, dont l'objectif était de répondre à la problématique suivante : « Faire face au changement climatique : le vrai du faux ».
 
 Le site comporte une partie QCM pour mesurer vos connaissances, et une partie « s'informer » pour en acquérir de nouvelles.
+
+J'ai écrit le JavaScript de la version rendue cette nuit-là : le moteur du QCM et le récit interactif de l'accueil. Ethan a ensuite refondu le site, et c'est cette version qui est en ligne aujourd'hui.

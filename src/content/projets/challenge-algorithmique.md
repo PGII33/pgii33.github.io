@@ -7,23 +7,25 @@ dateFin: "23/12/2025"
 tags: ["Optimisation", "Recherche opérationnelle", "PLNE", "Java", "Gurobi", "Heuristiques", "VRP", "Université"]
 stack:
   langages: ["Java", "Shell"]
-  technologies: ["Git", "GitHub", "GitHub Actions"]
+  technologies: ["Git", "GitHub"]
   competences:
     optimisation:
       - "PLNE"
       - "Gurobi"
       - "Heuristiques gloutonnes"
-      - "Recherche locale"
       - "Élimination de sous-tours (flot)"
       - "Linéarisation"
       - "VRP"
-    logiciel:
-      - "Exécutables JAR"
 members: ["Micky MARI", "Vincent BRUNEAU"]
 link: "https://github.com/Universite-de-Bordeaux/challenge_algorithmique"
-galerie: []
+cover: "../../assets/projets/challenge-algorithmique/cover.png"
+galerie:
+  - src: "../../assets/projets/challenge-algorithmique/cover.png"
+    alt: "Plannings des médecins sur une même instance : solution Gurobi à gauche, heuristiques à droite"
 ---
 
-Projet universitaire en équipe planifiant les tournées sur 5 jours de médecins (expertise 1 ou 2, horaire journalier max, départ/retour au dépôt) auprès de patients répartis en secteurs (visites de 30 min, demandes par niveau, max une visite/jour/patient, plafond de médecins distincts, contrainte `LIBRE`). Trois objectifs sont gérés : `MAX_PATIENTS` (défaut), `DATE_FIN` et `EQUILIBRE`. Sur 16 instances (classes A à G, 40 à 162 patients), les heuristiques atteignent 100 % dans 12 cas sur 16 (95 % minimum) ; sur les 6 instances comparées à Gurobi, le solveur obtient 100 % sur `MAX_PATIENTS` et améliore `DATE_FIN`, mais dépasse le délai sur 2/6 cas pour `DATE_FIN` et 5/6 pour `EQUILIBRE`. Le rendu comprend 6 exécutables `.jar` (lecteurs, vérificateur, évaluateur et deux solveurs).
+Projet universitaire en binôme : planifier sur 5 jours les tournées de médecins auprès de patients répartis en secteurs. Il faut respecter le niveau d'expertise des médecins, leur temps de travail quotidien, les trajets entre secteurs et le nombre maximal de médecins différents par patient. Trois objectifs sont possibles : `MAX_PATIENTS` (visiter le plus de patients), `DATE_FIN` (finir au plus tôt) et `EQUILIBRE` (répartir la charge).
 
-Avec Vincent, j'ai réfléchi à la modélisation ainsi qu'aux heuristiques. J'ai ensuite implémenté le modèle, et des correctifs y ont été appliqués avec son aide.
+Deux approches sont comparées : un modèle PLNE résolu par Gurobi et des heuristiques gloutonnes. Sur 16 instances (40 à 162 patients), les heuristiques servent 100 % des patients dans 12 cas, et 95 % au minimum. Sur les 6 instances comparées, Gurobi atteint 100 % sur `MAX_PATIENTS` et améliore `DATE_FIN`, mais dépasse le délai dans 2 cas sur 6 pour `DATE_FIN` et 5 sur 6 pour `EQUILIBRE`.
+
+Vincent et moi avons réfléchi ensemble à la modélisation et aux heuristiques. J'ai ensuite implémenté le modèle PLNE en Java, avec l'aide de Vincent, qui a codé les heuristiques. Le dépôt est privé : le lien n'est accessible qu'aux membres.

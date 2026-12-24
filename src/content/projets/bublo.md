@@ -21,7 +21,7 @@ members:
   - "zaofromage"
   - "Lucien GLASSON"
   - "glagolem"
-link: ""
+link: "https://github.com/Bubble-Sorters/bublo"
 cover: "../../assets/projets/bublo/cover.png"
 galerie:
   - src: "../../assets/projets/bublo/galerie1.png"

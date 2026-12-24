@@ -13,7 +13,7 @@ stack:
       - "Unreal Engine"
       - "Blueprints"
 members: ["bluyou", "Ethan FACCA", "Micky MARI", "mr-white-r"]
-link: ""
+link: "https://github.com/untypequicode/circus-claw-machine"
 cover: "../../assets/projets/circus-claw-machine/cover.png"
 galerie:
   - src: "../../assets/projets/circus-claw-machine/galerie6.webp"

@@ -6,14 +6,14 @@ dateDebut: "29/08/2025"
 dateFin: "13/03/2026"
 tags: ["Jeu vidéo", "Stratégie"]
 stack:
-  langages: []
-  technologies: ["Git", "GitHub"]
+  langages: ["Python"]
+  technologies: ["Git", "GitHub", "GitHub Actions"]
   competences:
-    logiciel: ["Game Design"]
+    logiciel: ["Pygame", "PyInstaller", "Game Design"]
 members:
   - "Micky MARI (dev)"
-  - "Mathis JOUSON (contributeur)"
-  - "Vincent BRUNEAU (contributeur)"
+  - "Mathis JOUSON (conception des unités, bêta-test)"
+  - "Vincent BRUNEAU (conception des unités, bêta-test)"
   - "Anaëlle (FAN)"
 link: "https://github.com/PGII33/HexMaster/releases"
 cover: "../../assets/projets/hexmaster/cover.png"
@@ -33,3 +33,7 @@ galerie:
 HexMaster est un jeu de stratégie en tour par tour dans lequel on essaie de battre d'autres factions.
 
 Le but est de maîtriser chaque faction. Pour cela, vous devrez vaincre la campagne.
+
+Le jeu se joue sur une grille hexagonale et compte 38 unités réparties en cinq factions. Il propose une campagne de 30 niveaux, un mode infini (l'Hexarène), du joueur contre joueur en local et un éditeur de niveaux.
+
+J'ai développé le jeu en Python avec Pygame, avec l'assistance d'une IA générative : moteur de jeu, compétences des unités, adversaire qui évalue ses actions possibles pour jouer la meilleure, équilibrage et publication d'un exécutable Windows.

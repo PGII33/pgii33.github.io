@@ -3,21 +3,32 @@ titre: "HexMaster2"
 category: "independant"
 featured: false
 dateDebut: "06/01/2026"
-dateFin: ""
-tags: ["Jeu vidéo", "Stratégie"]
+dateFin: "En pause"
+tags: ["Jeu vidéo", "Stratégie", "Jeu de cartes"]
 stack:
-  langages: []
-  technologies: ["Git", "GitHub"]
+  langages: ["Python"]
+  technologies: ["Git", "GitHub", "GitHub Actions"]
   competences:
-    logiciel: ["Game Design", "Conception logicielle"]
+    logiciel: ["Pygame", "pytest", "Game Design"]
 members:
-  - "Micky MARI (dev)"
+  - "Micky MARI (dev, dessins)"
   - "Alyson BOURGUND (Artiste)"
   - "Vincent BRUNEAU (testeur)"
-link: "https://github.com/PGII33/HexMaster2"
-galerie: []
+link: "https://github.com/PGII33/HexMaster2/tree/demo"
+cover: "../../assets/projets/hexmaster2/cover.png"
+galerie:
+  - src: "../../assets/projets/hexmaster2/cover.png"
+    alt: "Playground, bac à sable à 4 joueurs"
+  - src: "../../assets/projets/hexmaster2/galerie1.png"
+    alt: "Partie de démonstration à 2 joueurs"
+  - src: "../../assets/projets/hexmaster2/galerie2.png"
+    alt: "Menu principal"
 ---
 
 HexMaster 2 est un jeu de stratégie en tour par tour, dont l'objectif est de maîtriser une proportion de la carte, qui évolue avec les joueurs !
-Une partie se déroule de la façon suivante : chaque joueur (jusque 8 joueurs) a un ensemble de cartes nommé Deck. Ils possèdent une main (ensemble de cartes provenant du deck, visible uniquement au joueur qui le possède) dont ils peuvent jouer autant de cartes que voulu tant qu'ils ont assez de points d'invocation (contrainte de coût d'invocation).
-Le successeur d'HexMaster. Ce jeu est bien plus ambitieux et complexe que son prédécesseur.
+
+Chaque joueur a un ensemble de cartes nommé Deck et une main visible de lui seul. À son tour, il peut jouer autant de cartes que voulu tant qu'il a assez de points d'invocation : créatures, bâtiments, sorts ou nouvelles cases du plateau.
+
+Le successeur d'HexMaster est bien plus ambitieux et complexe que son prédécesseur. C'est aujourd'hui un prototype jouable, avec une partie de démonstration à 2 joueurs et un bac à sable à 4 ; l'objectif est d'aller jusqu'à 8. Les cartes et leurs effets sont décrits en JSON, ce qui permet d'ajouter du contenu par des mods.
+
+L'idée est aussi que tout le contenu (idées, dessins, sons) soit créé par des humains : mes proches et moi.
