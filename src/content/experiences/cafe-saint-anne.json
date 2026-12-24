@@ -2,8 +2,9 @@
   "titre": "Stage de découverte",
   "organisation": "Café Saint-Anne",
   "type": "job",
-  "dateDebut": "Classe de 3ème",
-  "description": "Stage d'une semaine dans un café, boulangerie et sandwicherie.",
+  "lieu": "Le Bouscat",
+  "dateDebut": "2019-2020",
+  "description": "Stage d'une semaine en classe de 3ème, dans un café, boulangerie et sandwicherie.",
   "tags": ["Découverte professionnelle"],
   "order": 4
 }
