@@ -40,3 +40,17 @@ Le frontmatter de chaque projet dans `src/content/projets/*.md` sépare deux typ
   * *À éviter* : notions génériques ou évidentes comme `Travail en équipe`, `Prototypage rapide` ou `Conception logicielle` (les réserver à `tags` si besoin sur la fiche projet).
 
 > **Note** : La section **Compétences techniques** de la page *À propos* est générée dynamiquement à partir des projets. Il est normal que certaines catégories soient temporairement vides ou allégées tant que tous les fichiers `.md` n'ont pas été mis à jour selon ces règles.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues (`PGII33/pgii33.github.io`), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
