@@ -1,0 +1,11 @@
+{
+  "titre": "Employé polyvalent, frais libre-service",
+  "organisation": "Super U",
+  "type": "job",
+  "lieu": "Eysines",
+  "dateDebut": "24/08/2026",
+  "dateFin": "Présent",
+  "description": "Mise en rayon, rotation des produits frais et conseil client, en parallèle de mon master.",
+  "tags": ["Mise en rayon", "Conseil client"],
+  "order": 1
+}

@@ -71,4 +71,19 @@ const collaborateurs = defineCollection({
   }),
 });
 
-export const collections = { projets, musiques, collaborateurs };
+const experiences = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/experiences' }),
+  schema: z.object({
+    titre: z.string(),
+    organisation: z.string(),
+    type: z.enum(['job', 'benevolat']),
+    lieu: z.string().optional(),
+    dateDebut: z.string(),
+    dateFin: z.string().optional(),
+    description: z.string(),
+    tags: z.array(z.string()).default([]),
+    order: z.number().default(99),
+  }),
+});
+
+export const collections = { projets, musiques, collaborateurs, experiences };

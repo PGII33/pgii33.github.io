@@ -1,10 +1,17 @@
 ---
+import { getCollection } from 'astro:content';
+
 const pathname = Astro.url.pathname;
+
+const musiques = await getCollection('musiques');
+const experiences = await getCollection('experiences');
+
 const navLinks = [
-  { href: '/projets', label: 'Projets' },
-  { href: '/musiques', label: 'Musiques' },
-  { href: '/a-propos', label: 'À propos' },
-];
+  { href: '/projets', label: 'Projets', visible: true },
+  { href: '/jobs', label: 'Jobs', visible: experiences.length > 0 },
+  { href: '/musiques', label: 'Musiques', visible: musiques.length > 0 },
+  { href: '/a-propos', label: 'À propos', visible: true },
+].filter((link) => link.visible);
 ---
 
 <header class="sticky top-0 z-40 border-b border-border-subtle bg-bg-base/80 backdrop-blur-md">

@@ -1,0 +1,9 @@
+{
+  "titre": "Stage de découverte",
+  "organisation": "Café Saint-Anne",
+  "type": "job",
+  "dateDebut": "Classe de 3ème",
+  "description": "Stage d'une semaine dans un café, boulangerie et sandwicherie.",
+  "tags": ["Découverte professionnelle"],
+  "order": 4
+}

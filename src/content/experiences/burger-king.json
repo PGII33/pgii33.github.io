@@ -1,0 +1,10 @@
+{
+  "titre": "Employé polyvalent",
+  "organisation": "Burger King",
+  "type": "job",
+  "lieu": "Eysines",
+  "dateDebut": "08/2023",
+  "description": "Job d'été d'un mois à temps plein : préparation en cuisine (frites, burgers), entretien des équipements et service à table.",
+  "tags": ["Cuisine", "Service"],
+  "order": 3
+}
