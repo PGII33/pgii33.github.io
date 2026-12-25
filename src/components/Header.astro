@@ -33,6 +33,17 @@ const liens = [
   const racine = document.documentElement;
   const couleur = document.querySelector<HTMLMetaElement>('[name=theme-color]')!;
 
+  const appareil = matchMedia('(prefers-color-scheme: dark)');
+
+  // Le choix du visiteur, sinon le réglage de son appareil
+  function voulu() {
+    let choix: string | null = null;
+    try {
+      choix = localStorage.getItem('theme');
+    } catch {}
+    return choix ? choix === 'dark' : appareil.matches;
+  }
+
   function appliquer(sombre: boolean) {
     if (sombre) racine.dataset.theme = 'dark';
     else delete racine.dataset.theme;
@@ -49,15 +60,11 @@ const liens = [
       localStorage.setItem('theme', sombre ? 'dark' : 'light');
     } catch {}
   });
+  appareil.addEventListener('change', () => appliquer(voulu()));
   // Changé dans un autre onglet
-  addEventListener('storage', (e) => e.key === 'theme' && appliquer(e.newValue === 'dark'));
+  addEventListener('storage', () => appliquer(voulu()));
   // Page restaurée par « Retour »
-  addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    try {
-      appliquer(localStorage.getItem('theme') === 'dark');
-    } catch {}
-  });
+  addEventListener('pageshow', (e) => e.persisted && appliquer(voulu()));
 </script>
 
 <style>

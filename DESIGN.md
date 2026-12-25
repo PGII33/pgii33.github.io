@@ -62,7 +62,7 @@ Style choisi par Micky : un bento clair dont les cases ont toutes une taille dif
 
 Fond lavande, cases blanches, quelques cases en aplat. Jaune pour l'optimisation, corail pour les jeux, menthe pour le reste, bleu pour la musique et le lecteur. Texte foncé partout en clair, sauf sur le bleu et le pied de page (blanc). `data-domaine` fournit `--teinte`.
 
-Thème clair par défaut, thème sombre au choix (bouton de l'en-tête, mémorisé dans le navigateur, `data-theme="dark"`). Les cases utilisent `--color-case` et `--color-texte`, qui changent avec le thème. Une surface colorée porte la classe `.aplat` : elle garde les valeurs claires, donc un texte foncé, dans les deux thèmes.
+Thème clair ou sombre selon l'appareil, sauf si le visiteur choisit avec le bouton de l'en-tête (mémorisé dans le navigateur, `data-theme="dark"`). Les cases utilisent `--color-case` et `--color-texte`, qui changent avec le thème. Une surface colorée porte la classe `.aplat` : elle garde les valeurs claires, donc un texte foncé, dans les deux thèmes.
 
 ## Typography
 

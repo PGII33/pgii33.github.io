@@ -35,12 +35,14 @@ const canonique = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#dfe3f3" />
     <script is:inline>
       // Avant l'affichage, pour éviter un éclair clair
+      let choix = null;
       try {
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.dataset.theme = 'dark';
-          document.querySelector('[name=theme-color]').content = '#10121e';
-        }
+        choix = localStorage.getItem('theme');
       } catch {}
+      if (choix ? choix === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('[name=theme-color]').content = '#10121e';
+      }
     </script>
     <link rel="canonical" href={canonique} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
