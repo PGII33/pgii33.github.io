@@ -1,7 +1,10 @@
 ---
 titre: "dup3"
+domaine: logiciel
+ordre: 5
 category: "independant"
-featured: false
+resume: "Montrer qu'un ordinateur « en fin de vie » se répare. Nuit de l'Info 2025."
+role: "Cartes des systèmes d'exploitation, fin du parcours et une partie de la mise en forme."
 dateDebut: "04/12/2025"
 dateFin: "05/12/2025"
 tags: ["Web", "Nuit de l'Info", "Numérique responsable", "Travail en équipe"]
@@ -9,8 +12,12 @@ stack:
   langages: ["HTML", "CSS", "JavaScript"]
   technologies: ["Git", "GitHub"]
 members: ["Micky MARI", "YarkioL", "Mathis JOUSON"]
-link: "https://dup3-ndi.github.io/dup3/"
+liens:
+  - type: site
+    url: "https://dup3-ndi.github.io/dup3/"
 cover: "../../assets/projets/dup3/cover.png"
+coverAlt: "Fin du parcours : « Votre PC est réparé ! »"
+vignette: "../../assets/projets/dup3/galerie1.png"
 galerie:
   - src: "../../assets/projets/dup3/galerie1.png"
     alt: "Choix des composants à remplacer"

@@ -1,87 +1,28 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ExperienceCard from '../components/ExperienceCard.astro';
+import Chronologie from '../components/Chronologie.astro';
 
-const allExperiences = (await getCollection('experiences')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-
-const hasJobs = allExperiences.some((e) => e.data.type === 'job');
-const hasBenevolat = allExperiences.some((e) => e.data.type === 'benevolat');
-const showFilters = hasJobs && hasBenevolat;
+const experiences = await getCollection('experiences');
 ---
 
-<BaseLayout title="Jobs & Expériences — Micky MARI">
-  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-      <h1 class="text-3xl font-bold tracking-tight">Jobs & Expériences</h1>
-      <p class="mt-2 text-sm text-text-muted">
-        Parcours professionnel{hasBenevolat ? ' et engagements bénévoles' : ''}.
-      </p>
+<BaseLayout
+  title="Jobs étudiants : Micky MARI"
+  description="Les jobs étudiants de Micky MARI, en parallèle de ses études : grande surface, boulangerie, restauration."
+>
+  <div class="tuile tete">
+    <h1>Jobs étudiants</h1>
+    <p>Rayons, comptoir et cuisine : ce que je fais en parallèle de mes études, hors informatique.</p>
+    <div class="rangee">
+      <a href="/projets/" class="bouton">Voir mes projets</a>
+      <a href="/a-propos/#parcours" class="bouton doux">Mon parcours complet</a>
     </div>
-
-    {showFilters && (
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les expériences">
-        <button
-          type="button"
-          data-filter="all"
-          class="filter-btn rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition"
-        >
-          Tous
-        </button>
-        <button
-          type="button"
-          data-filter="job"
-          class="filter-btn rounded-lg border border-border-subtle bg-white/5 px-3 py-1.5 text-xs font-medium text-text-muted transition hover:text-text-primary"
-        >
-          Jobs
-        </button>
-        <button
-          type="button"
-          data-filter="benevolat"
-          class="filter-btn rounded-lg border border-border-subtle bg-white/5 px-3 py-1.5 text-xs font-medium text-text-muted transition hover:text-text-primary"
-        >
-          Bénévolat
-        </button>
-      </div>
-    )}
   </div>
-
-  {allExperiences.length > 0 ? (
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {allExperiences.map((exp) => (
-        <ExperienceCard experience={exp} />
-      ))}
-    </div>
-  ) : (
-    <p class="text-sm text-text-muted">Aucune expérience renseignée pour le moment.</p>
-  )}
+  <div class="liste"><Chronologie etapes={experiences} niveau="h2" /></div>
 </BaseLayout>
 
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const items = document.querySelectorAll<HTMLElement>('.experience-item');
-
-  const activeClasses = ['border-accent/40', 'bg-accent/10', 'text-accent'];
-  const inactiveClasses = ['border-border-subtle', 'bg-white/5', 'text-text-muted'];
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-
-      buttons.forEach((b) => {
-        b.classList.remove(...activeClasses);
-        b.classList.add(...inactiveClasses);
-      });
-      btn.classList.remove(...inactiveClasses);
-      btn.classList.add(...activeClasses);
-
-      items.forEach((item) => {
-        const type = item.dataset.experienceType;
-        const show = filter === 'all' || type === filter;
-        item.classList.toggle('hidden', !show);
-      });
-    });
-  });
-</script>
+<style>
+  .liste {
+    margin-top: var(--jour);
+  }
+</style>

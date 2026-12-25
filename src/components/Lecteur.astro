@@ -1,0 +1,182 @@
+---
+/**
+ * Le lecteur : un clavier qui joue. Un seul par page, piloté par src/scripts/lecteur.ts.
+ * Avec plusieurs morceaux, la page peut en lancer un par un bouton [data-choisir="id"].
+ */
+import type { CollectionEntry } from 'astro:content';
+import Clavier from './Clavier.astro';
+import { notesDe } from '../lib/pistes';
+import { minutes } from '../lib/dates';
+
+interface Props {
+  musiques: CollectionEntry<'musiques'>[];
+  /** Accueil : le titre mène à la page Musiques, sans barre de position */
+  accueil?: boolean;
+  class?: string;
+}
+const { musiques, accueil = false, class: classe, ...reste } = Astro.props;
+const premier = musiques[0].data;
+const morceaux = musiques.map((m) => ({
+  id: m.id,
+  titre: m.data.titre,
+  src: m.data.ecoute,
+  duree: m.data.duree,
+  notes: notesDe(m.id),
+}));
+const hauteurs = morceaux.flatMap((m) => m.notes.map((n) => n[1]));
+---
+
+<section class:list={['tuile lecteur aplat', classe]} data-lecteur aria-label={accueil ? 'Musique' : 'Lecteur'} {...reste}>
+  <script type="application/json" data-morceaux set:html={JSON.stringify(morceaux)} />
+  <div class="haut">
+    <div class="quoi">
+      {accueil ? <h2><a href="/musiques/" class="ouvre">Musique</a></h2> : <h2 data-titre>{premier.titre}</h2>}
+      {!accueil && <p class="temps" data-temps>0:00 / {minutes(premier.duree)}</p>}
+      <p class="etat" data-etat role="status"></p>
+    </div>
+    <div class="commandes">
+      {musiques.length > 1 && (
+        <button type="button" class="pas" data-precedent aria-label="Morceau précédent">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13 1.5v13L4.5 8zM2 2h2.5v12H2z"></path></svg>
+        </button>
+      )}
+      <button type="button" class="lire" data-lire aria-label={`Lire ${premier.titre}`}>
+        <svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true" fill="currentColor">
+          <path class="i-lire" d="M3.5 1.5v13l11-6.5z"></path>
+          <path class="i-pause" d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"></path>
+        </svg>
+      </button>
+      {musiques.length > 1 && (
+        <button type="button" class="pas" data-suivant aria-label="Morceau suivant">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M3 1.5v13L11.5 8zM11.5 2H14v12h-2.5z"></path></svg>
+        </button>
+      )}
+    </div>
+  </div>
+  {!accueil && (
+    <input type="range" data-position min="0" max={premier.duree} step="1" value="0" autocomplete="off" aria-label="Position dans le morceau" aria-valuetext={`0:00 sur ${minutes(premier.duree)}`} />
+  )}
+  <div class="touches"><Clavier hauteurs={hauteurs} /></div>
+</section>
+
+<script>
+  import '../scripts/lecteur';
+</script>
+
+<style>
+  .lecteur {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding-bottom: clamp(12px, 1.2vw, 16px);
+    background: var(--color-bleu);
+    color: var(--color-case);
+    --foyer: var(--color-jaune);
+  }
+  .lecteur:has(.ouvre:focus-visible) {
+    outline-color: var(--contour);
+  }
+  .haut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .quoi {
+    min-width: 0;
+  }
+  .temps {
+    margin-top: 0.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .etat:not(:empty) {
+    margin-top: 0.3rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--color-jaune);
+  }
+  .commandes {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .lire,
+  .pas {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: background-color 160ms;
+  }
+  .lire {
+    width: 4.25rem;
+    height: 4.25rem;
+    background: var(--color-case);
+    color: var(--color-texte);
+  }
+  .lire:hover {
+    background: var(--color-jaune);
+  }
+  .pas {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .pas:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .i-pause,
+  [data-joue] .i-lire {
+    display: none;
+  }
+  [data-joue] .i-pause {
+    display: inline;
+  }
+  .touches {
+    display: grid;
+    flex: 1;
+    min-height: 7.5rem;
+    margin-inline: calc(clamp(12px, 1.2vw, 16px) - var(--marge));
+  }
+
+  input {
+    width: 100%;
+    height: 1.75rem;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    --rail: linear-gradient(90deg, var(--color-jaune) calc(var(--p, 0) * 100%), rgb(255 255 255 / 0.32) 0);
+  }
+  input::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--rail);
+  }
+  input::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--rail);
+  }
+  input::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--color-case);
+    appearance: none;
+  }
+  input::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-case);
+  }
+  @media (max-width: 24rem) {
+    .commandes {
+      gap: 0;
+    }
+  }
+</style>

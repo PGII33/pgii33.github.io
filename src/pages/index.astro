@@ -2,140 +2,109 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BentoCard from '../components/BentoCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import AudioPlayer from '../components/AudioPlayer.astro';
+import Trajet from '../components/Trajet.astro';
+import Lecteur from '../components/Lecteur.astro';
+import { CONTACTS } from '../lib/contacts';
+import bublo from '../assets/projets/bublo/galerie1.png';
 
-const allProjets = await getCollection('projets');
-const featuredProjet = allProjets.find((p) => p.data.featured) ?? allProjets[0];
-const projetsPro = allProjets.filter((p) => p.data.category === 'pro');
-const projetsAcademiques = allProjets.filter((p) => p.data.category === 'academique');
-const projetsIndependants = allProjets.filter((p) => p.data.category === 'independant');
-
-const allMusiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
-const featuredMusique = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
+const [morceau] = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Micky MARI — Portfolio">
-  <!-- Hero Bento -->
-  <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-    <BentoCard class="flex flex-col justify-between p-8 lg:col-span-6">
-      <div>
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Micky MARI</h1>
-        <p class="mt-2 font-mono text-sm text-accent">CMI OSIA · Optimisation · Musique</p>
-        <p class="mt-4 leading-relaxed text-text-muted">
-          Étudiant en première année de master CMI OSIA à l'Université de Bordeaux. J'aime apprendre de nouvelles choses et
-          développer des projets seul ou avec mes amis, entre code, jeux vidéo et composition musicale.
-        </p>
-      </div>
-      <div class="mt-8 flex flex-wrap gap-2">
-        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">C++</span>
-        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">Python</span>
-        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">TypeScript</span>
-        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">Astro</span>
-        <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">Tailwind</span>
-      </div>
-    </BentoCard>
-
-    {featuredProjet && (
-      <BentoCard href={`/projets/${featuredProjet.id}`} class="group flex flex-col overflow-hidden p-5 lg:col-span-6">
-        {featuredProjet.data.cover && (
-          <div class="mb-4 aspect-video w-full overflow-hidden rounded-xl border border-border-subtle bg-black/40">
-            <Image
-              src={featuredProjet.data.cover}
-              alt={featuredProjet.data.titre}
-              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          </div>
-        )}
-        <span class="font-mono text-xs uppercase tracking-wider text-accent">Projet en vedette</span>
-        <h2 class="mt-1 text-2xl font-semibold transition-colors group-hover:text-accent">
-          {featuredProjet.data.titre}
-        </h2>
-        <span class="mt-3 text-sm font-medium text-text-muted group-hover:text-text-primary">
-          Voir le projet →
-        </span>
-      </BentoCard>
-    )}
-  </section>
-
-  <!-- Projets Pro -->
-  {projetsPro.length > 0 && (
-    <section class="mt-14">
-      <div class="mb-5 flex items-end justify-between">
-        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
-          <span class="h-5 w-1 rounded-full bg-accent"></span>
-          Projets Pro
-        </h2>
-        <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
-      </div>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {projetsPro.slice(0, 2).map((projet) => <ProjectCard projet={projet} />)}
-      </div>
+<BaseLayout
+  title="Micky MARI : optimisation, jeux vidéo et musique"
+  description="Micky MARI, étudiant en master d'optimisation à l'Université de Bordeaux : des projets à ouvrir, des jeux et des morceaux de piano à écouter."
+  pied={false}
+>
+  <div class="bento accueil">
+    <section class="tuile intro" aria-label="Présentation">
+      <h1>J’optimise, je crée des jeux, je compose.</h1>
+      <a href={CONTACTS[0].href} class="bouton">Écrivez-moi</a>
     </section>
-  )}
-
-  <!-- Projets Académiques -->
-  {projetsAcademiques.length > 0 && (
-    <section class="mt-14">
-      <div class="mb-5 flex items-end justify-between">
-        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
-          <span class="h-5 w-1 rounded-full bg-emerald-400"></span>
-          Projets Académiques
-        </h2>
-        <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projetsAcademiques.slice(0, 3).map((projet) => <ProjectCard projet={projet} compact />)}
-      </div>
-    </section>
-  )}
-
-  <!-- Projets Indépendants -->
-  {projetsIndependants.length > 0 && (
-    <section class="mt-14">
-      <div class="mb-5 flex items-end justify-between">
-        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
-          <span class="h-5 w-1 rounded-full bg-white/30"></span>
-          Projets Indépendants
-        </h2>
-        <a href="/projets" class="text-sm text-text-muted hover:text-text-primary">Tout voir →</a>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projetsIndependants.slice(0, 3).map((projet) => <ProjectCard projet={projet} compact />)}
-      </div>
-    </section>
-  )}
-
-  <!-- Aperçu Musiques -->
-  {featuredMusique && (
-    <section class="mt-14">
-      <div class="mb-5 flex items-end justify-between">
-        <h2 class="flex items-center gap-2.5 text-xl font-semibold">
-          <span class="h-5 w-1 rounded-full bg-accent"></span>
-          Musiques & Partitions
-        </h2>
-        <a href="/musiques" class="text-sm text-text-muted hover:text-text-primary">Ouvrir la bibliothèque →</a>
-      </div>
-      <BentoCard class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between">
-        <div class="md:w-1/3">
-          <span class="font-mono text-xs uppercase tracking-wider text-accent">À l'écoute</span>
-          <h3 class="mt-1 text-xl font-semibold">{featuredMusique.data.titre}</h3>
-          <p class="text-sm text-text-muted">par {featuredMusique.data.author}</p>
-        </div>
-        <div class="flex-1">
-          <AudioPlayer src={featuredMusique.data.audio} />
-        </div>
-        {featuredMusique.data.sheet && (
-          <a
-            href={featuredMusique.data.sheet}
-            download
-            class="inline-flex shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium hover:bg-white/10"
-          >
-            Partition PDF ↓
-          </a>
-        )}
-      </BentoCard>
-    </section>
-  )}
+    <article class="tuile jeux">
+      <Image src={bublo} alt="" widths={[400, 700, 1100]} sizes="(min-width: 52rem) 42vw, 96vw" loading="eager" fetchpriority="high" />
+      <h2><a href="/projets/?domaine=jeux" class="ouvre">Jeux vidéo</a></h2>
+    </article>
+    <article class="tuile opti aplat">
+      <div class="trajet"><Trajet /></div>
+      <h2><a href="/projets/?domaine=optimisation" class="ouvre">Optimisation</a></h2>
+    </article>
+    <Lecteur musiques={[morceau]} accueil class="musique" />
+  </div>
 </BaseLayout>
+
+<style>
+  .accueil {
+    flex: 1;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .intro h1 {
+    max-width: 9em;
+  }
+  .jeux {
+    min-height: 14.5rem;
+    overflow: hidden;
+  }
+  .jeux :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .jeux:hover :global(img) {
+    scale: 1.03;
+  }
+  .jeux h2 {
+    position: absolute;
+    bottom: clamp(12px, 1.2vw, 18px);
+    left: clamp(12px, 1.2vw, 18px);
+    padding: 0.75rem 1.25rem;
+    border-radius: 18px;
+    background: var(--color-case);
+  }
+  .jeux .ouvre::after {
+    inset: -100vmax;
+    border-radius: 0;
+  }
+  .opti {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--color-jaune);
+  }
+  .trajet {
+    flex: 1;
+    min-height: 8rem;
+    position: relative;
+  }
+  .trajet > :global(svg) {
+    position: absolute;
+    inset: 0;
+  }
+  @media (min-width: 52rem) {
+    .accueil {
+      grid-template-rows: 5fr minmax(17rem, 3fr);
+      max-height: 58rem;
+    }
+    .intro {
+      grid-column: span 7;
+      min-height: 20rem;
+    }
+    .jeux {
+      grid-column: span 5;
+    }
+    .opti {
+      grid-column: span 4;
+    }
+    .musique {
+      grid-column: span 8;
+    }
+  }
+</style>

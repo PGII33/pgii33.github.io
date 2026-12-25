@@ -1,7 +1,10 @@
 ---
 titre: "Analyse commentaire Marmiton.org"
+domaine: logiciel
+ordre: 2
 category: "academique"
-featured: false
+resume: "Regrouper 139 745 commentaires de recettes selon leur vocabulaire, et voir si les groupes ont un sens."
+role: "Collecte, réparation des données, clustering et cartographie."
 dateDebut: "13/10/2025"
 dateFin: "09/12/2025"
 tags: ["Data", "NLP", "Clustering", "Web Scraping", "Université"]
@@ -23,7 +26,9 @@ stack:
       - "selenium"
       - "requests"
 members: ["Micky MARI", "Vincent BRUNEAU"]
-link: "https://github.com/Universite-de-Bordeaux/projet_data"
+liens:
+  - type: code
+    url: "https://github.com/Universite-de-Bordeaux/projet_data"
 cover: "../../assets/projets/analyse-commentaire-marmiton/cover.png"
 galerie:
   - src: "../../assets/projets/analyse-commentaire-marmiton/cover.png"

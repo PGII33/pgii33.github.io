@@ -1,7 +1,10 @@
 ---
 titre: "Green Growth"
+domaine: logiciel
+ordre: 6
 category: "independant"
-featured: false
+resume: "Démêler le vrai du faux sur le changement climatique avec un QCM. Nuit de l'Info 2023."
+role: "JavaScript de la version rendue cette nuit-là : moteur du QCM et récit d'accueil. Le site en ligne est la refonte d'Ethan."
 dateDebut: "07/12/2023"
 dateFin: "08/12/2023"
 tags: ["Web", "Nuit de l'Info", "Environnement", "Travail en équipe"]
@@ -9,8 +12,11 @@ stack:
   langages: ["HTML", "CSS", "JavaScript"]
   technologies: ["Git", "GitHub"]
 members: ["Ethan FACCA", "Ciremy0", "Micky MARI", "Noruaric", "Vincent BRUNEAU (textes)"]
-link: "https://green-growth.untypequicode.fr/"
+liens:
+  - type: site
+    url: "https://green-growth.untypequicode.fr/"
 cover: "../../assets/projets/green-growth/cover.webp"
+coverAlt: "Logo de Green Growth"
 galerie:
   - src: "../../assets/projets/green-growth/galerie1.png"
     alt: "Page d'accueil"

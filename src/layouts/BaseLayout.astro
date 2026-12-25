@@ -1,17 +1,28 @@
 ---
 import '../styles/global.css';
+import onest from '../assets/fonts/onest.woff2?url';
+import bricolage from '../assets/fonts/bricolage.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
+  /** Chemin d'une image 1200 × 630 */
+  image?: string;
+  imageAlt?: string;
+  /** Accueil : tout tient dans la grille, sans pied de page */
+  pied?: boolean;
 }
 
 const {
-  title = 'Micky MARI — Portfolio',
-  description = 'Portfolio de Micky MARI — Étudiant en M1 CMI OSIA (parcours Optimisation, Master ROAD) à l’Université de Bordeaux, développeur, musicien et créateur de jeux vidéo.',
+  title,
+  description,
+  image = '/partage.png',
+  imageAlt = 'Accueil du portfolio de Micky MARI : optimisation, jeux vidéo et musique',
+  pied = true,
 } = Astro.props;
+const canonique = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -19,20 +30,61 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#dfe3f3" />
+    <script is:inline>
+      // Avant l'affichage, pour éviter un éclair clair
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('[name=theme-color]').content = '#10121e';
+        }
+      } catch {}
+    </script>
+    <link rel="canonical" href={canonique} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="preload" href={onest} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Micky MARI" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="flex min-h-screen flex-col">
+    <a href="#contenu" class="evitement bouton">Aller au contenu</a>
     <Header />
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:py-12">
+    <main id="contenu" tabindex="-1" class="cadre">
       <slot />
     </main>
-    <Footer />
+    {pied && <Footer />}
   </body>
 </html>
+
+<style>
+  .evitement {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 50;
+    transform: translateY(-200%);
+  }
+  .evitement:focus {
+    transform: none;
+  }
+  main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-bottom: var(--gouttiere);
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

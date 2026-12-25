@@ -1,8 +1,11 @@
 {
   "titre": "Genèse",
   "author": "PGII",
-  "featured": true,
-  "audio": "/musiques/audio/PGII - Genèse.wav",
+  "instrument": "Piano",
+  "order": 1,
+  "duree": 99,
+  "ecoute": "/musiques/ecoute/genese.mp3",
+  "wav": "/musiques/audio/PGII - Genèse.wav",
   "sheet": "/musiques/sheets/PGII - Genèse.pdf",
-  "order": 1
+  "partitionDate": "mai 2025"
 }

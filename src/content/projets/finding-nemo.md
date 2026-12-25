@@ -1,7 +1,10 @@
 ---
 titre: "Finding Nemo"
+domaine: optimisation
+ordre: 4
 category: "academique"
-featured: false
+resume: "Protéger assez de poissons de chaque espèce en fermant le moins de zones de pêche possible."
+role: "Premières heuristiques gloutonnes, puis première méthode sous contrainte de zones rectangulaires."
 dateDebut: "20/02/2024"
 dateFin: "03/06/2024"
 tags: ["Algorithmique", "Optimisation", "Environnement", "Université"]
@@ -11,7 +14,9 @@ stack:
   competences:
     optimisation: ["Heuristiques gloutonnes", "Formalisation de problème"]
 members: ["Micky MARI", "Ethan FACCA", "quentin-msns"]
-link: "https://github.com/untypequicode/finding-nemo"
+liens:
+  - type: code
+    url: "https://github.com/untypequicode/finding-nemo"
 cover: "../../assets/projets/finding-nemo/cover.png"
 galerie:
   - src: "../../assets/projets/finding-nemo/cover.png"

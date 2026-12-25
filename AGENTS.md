@@ -21,6 +21,34 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
+## Ajouter du contenu
+
+Les schémas de `src/content.config.ts` font foi ; le build échoue si un champ manque.
+
+### Un projet (`src/content/projets/*.md`)
+
+* **`domaine`** : `optimisation`, `jeux` ou `logiciel`. Décide de la section, de la couleur et du filtre.
+* **`ordre`** : rang dans le domaine. La page Projets affiche les n° 1 de chaque domaine, puis les n° 2, etc.
+* **`resume`** : une phrase, 130 caractères au plus. Le but du projet, pas sa liste d'outils.
+* **`role`** : ce que Micky a fait, et qui a fait le reste si c'est utile. Ne rien attribuer sans source.
+* **`liens`** : `type` (`jouer`, `site`, `telecharger`, `code`) et `acces` (`public`, `prive`, `connexion`). Un dépôt privé se garde, avec son accès annoncé. Sans lien, expliquer pourquoi dans `accesNote`.
+* **`coverAlt`** : obligatoire si la couverture n'est pas dans la galerie. **`vignette`** : image des listes, si la couverture y est illisible. **`dessin: trajet`** : remplace l'image des listes par le dessin de la tournée.
+* **`musique`** : identifiant du morceau composé pour le projet.
+
+### Un morceau (`src/content/musiques/*.json`)
+
+1. `ecoute` : MP3 dans `public/musiques/ecoute/` (`ffmpeg -i source.wav -c:a libmp3lame -q:a 3 sortie.mp3`). `wav` : l'original, en téléchargement.
+2. `src/data/notes/<id>.json` : les notes jouées par le clavier, `[[début en s, hauteur MIDI, durée en s], …]`. Celles du site viennent d'une transcription automatique de l'enregistrement (Basic Pitch) ; un export MIDI de MuseScore donnerait les mêmes données, en plus exact.
+3. Partage : avec mention de l'auteur, hors usage commercial. Décidé par Micky.
+
+### Études et jobs
+
+`src/content/formations/*.json` et `src/content/experiences/*.json` alimentent la même chronologie (À propos). `/jobs` reste en ligne, hors du menu.
+
+## Design
+
+Lire `DESIGN.md` avant de toucher à l'interface.
+
 ## Règles de catégorisation des projets (`tags` vs `stack`)
 
 Le frontmatter de chaque projet dans `src/content/projets/*.md` sépare deux types d'informations :

@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const projets = defineCollection({
@@ -6,12 +7,21 @@ const projets = defineCollection({
   schema: ({ image }) =>
     z.object({
       titre: z.string(),
+      // Ce que montre le projet. Pilote les pistes, les couleurs et le classement du site.
+      domaine: z.enum(['optimisation', 'jeux', 'logiciel']),
+      // Rang dans son domaine : le 1 sert de preuve sur l'accueil.
+      ordre: z.number().default(99),
+      // Contexte de réalisation
       category: z.enum(['pro', 'academique', 'independant']).default('independant'),
-      featured: z.boolean().default(false),
-      dateDebut: z.string().optional(),
-      dateFin: z.string().optional(),
+      resume: z.string().max(130),
+      // Ce que Micky a fait, à la première personne
+      role: z.string(),
+      musique: reference('musiques').optional(),
+      dateDebut: z.string(),
+      // Date, ou statut : "En cours", "En pause"
+      dateFin: z.string(),
       tags: z.array(z.string()).default([]),
-      // Catégories dédiées pour alimenter automatiquement "Stack & Domaines" dans À propos
+      // Alimente automatiquement les compétences de la page À propos
       stack: z
         .object({
           langages: z.array(z.string()).default([]),
@@ -31,16 +41,26 @@ const projets = defineCollection({
           competences: { web: [], optimisation: [], ia: [], logiciel: [] },
         }),
       members: z.array(z.string()).default([]),
-      link: z.string().optional(),
-      cover: image().optional(),
-      galerie: z
+      liens: z
         .array(
           z.object({
-            src: image(),
-            alt: z.string().default(''),
+            type: z.enum(['jouer', 'site', 'telecharger', 'code']),
+            url: z.string().url(),
+            acces: z.enum(['public', 'prive', 'connexion']).default('public'),
+            label: z.string().optional(),
           })
         )
         .default([]),
+      // Explique pourquoi il n'y a pas de lien
+      accesNote: z.string().optional(),
+      cover: image(),
+      // Obligatoire si la couverture n'est pas reprise dans la galerie
+      coverAlt: z.string().optional(),
+      // Image des listes, si la couverture y est illisible
+      vignette: image().optional(),
+      // Dessin affiché dans les listes à la place de l'image
+      dessin: z.enum(['trajet']).optional(),
+      galerie: z.array(z.object({ src: image(), alt: z.string().min(1) })).default([]),
     }),
 });
 
@@ -49,10 +69,18 @@ const musiques = defineCollection({
   schema: z.object({
     titre: z.string(),
     author: z.string(),
-    featured: z.boolean().default(false),
-    audio: z.string(),
-    sheet: z.string().optional(),
+    instrument: z.string(),
     order: z.number().default(99),
+    // Durée en secondes
+    duree: z.number(),
+    // Version compressée, lue sur le site
+    ecoute: z.string(),
+    // Original, en téléchargement
+    wav: z.string(),
+    sheet: z.string().optional(),
+    partitionDate: z.string().optional(),
+    note: z.string().optional(),
+    projet: reference('projets').optional(),
   }),
 });
 
@@ -71,19 +99,29 @@ const collaborateurs = defineCollection({
   }),
 });
 
+const etape = {
+  titre: z.string(),
+  organisation: z.string(),
+  lieu: z.string().optional(),
+  // "AAAA", "MM/AAAA" ou "JJ/MM/AAAA". Sans dateFin : en cours.
+  dateDebut: z.string(),
+  dateFin: z.string().optional(),
+  description: z.string(),
+};
+
 const experiences = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/experiences' }),
   schema: z.object({
-    titre: z.string(),
-    organisation: z.string(),
-    type: z.enum(['job', 'benevolat']),
-    lieu: z.string().optional(),
-    dateDebut: z.string(),
-    dateFin: z.string().optional(),
-    description: z.string(),
+    ...etape,
+    type: z.enum(['job', 'stage', 'benevolat']),
     tags: z.array(z.string()).default([]),
     order: z.number().default(99),
   }),
 });
 
-export const collections = { projets, musiques, collaborateurs, experiences };
+const formations = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/formations' }),
+  schema: z.object({ ...etape, projet: reference('projets').optional() }),
+});
+
+export const collections = { projets, musiques, collaborateurs, experiences, formations };

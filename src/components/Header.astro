@@ -1,85 +1,148 @@
 ---
-import { getCollection } from 'astro:content';
-
-const pathname = Astro.url.pathname;
-
-const musiques = await getCollection('musiques');
-const experiences = await getCollection('experiences');
-
-const navLinks = [
-  { href: '/projets', label: 'Projets', visible: true },
-  { href: '/jobs', label: 'Jobs', visible: experiences.length > 0 },
-  { href: '/musiques', label: 'Musiques', visible: musiques.length > 0 },
-  { href: '/a-propos', label: 'À propos', visible: true },
-].filter((link) => link.visible);
+const ici = Astro.url.pathname;
+const liens = [
+  { href: '/projets/', label: 'Projets' },
+  { href: '/musiques/', label: 'Musiques' },
+  { href: '/a-propos/', label: 'À propos' },
+];
 ---
 
-<header class="sticky top-0 z-40 border-b border-border-subtle bg-bg-base/80 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-    <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-text-primary">
-      <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
-      <span>Micky MARI</span>
-    </a>
-
-    <!-- Navigation PC -->
-    <nav class="hidden items-center gap-8 sm:flex">
-      {navLinks.map((link) => {
-        const isActive = pathname.startsWith(link.href);
-        return (
-          <a
-            href={link.href}
-            class={`text-sm font-medium transition-colors ${
-              isActive ? 'text-accent' : 'text-text-muted hover:text-text-primary'
-            }`}
-          >
-            {link.label}
+<header class="cadre">
+  <a href="/" class="nom" aria-current={ici === '/' ? 'page' : undefined}>Micky MARI</a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      {liens.map((l) => (
+        <li>
+          <a href={l.href} class="nav" aria-current={ici === l.href ? 'page' : ici.startsWith(l.href) ? 'true' : undefined}>
+            {l.label}
           </a>
-        );
-      })}
-    </nav>
-
-    <!-- Bouton Menu Mobile -->
-    <button
-      id="mobile-menu-btn"
-      type="button"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false"
-      class="inline-flex items-center justify-center rounded-lg border border-border-subtle p-2 text-text-muted hover:text-text-primary sm:hidden"
-    >
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
-  </div>
-
-  <!-- Menu Mobile déroulant -->
-  <nav
-    id="mobile-menu"
-    class="hidden border-t border-border-subtle bg-bg-base px-4 py-3 sm:hidden"
-  >
-    <div class="flex flex-col gap-2">
-      {navLinks.map((link) => {
-        const isActive = pathname.startsWith(link.href);
-        return (
-          <a
-            href={link.href}
-            class={`rounded-lg px-3 py-2 text-sm font-medium ${
-              isActive ? 'bg-accent/10 text-accent' : 'text-text-muted hover:bg-white/5 hover:text-text-primary'
-            }`}
-          >
-            {link.label}
-          </a>
-        );
-      })}
-    </div>
+        </li>
+      ))}
+    </ul>
   </nav>
+  <button type="button" class="theme" data-changer-theme aria-pressed="false" aria-label="Thème sombre" title="Thème sombre">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="lune" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+      <g class="soleil"><circle cx="12" cy="12" r="4.200"></circle><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"></path></g>
+    </svg>
+  </button>
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => {
-    const isHidden = menu?.classList.toggle('hidden');
-    btn.setAttribute('aria-expanded', String(!isHidden));
+  const bouton = document.querySelector<HTMLButtonElement>('[data-changer-theme]')!;
+  const racine = document.documentElement;
+  const couleur = document.querySelector<HTMLMetaElement>('[name=theme-color]')!;
+
+  function appliquer(sombre: boolean) {
+    if (sombre) racine.dataset.theme = 'dark';
+    else delete racine.dataset.theme;
+    couleur.content = sombre ? '#10121e' : '#dfe3f3';
+    bouton.setAttribute('aria-pressed', String(sombre));
+  }
+
+  appliquer(racine.dataset.theme === 'dark');
+  bouton.addEventListener('click', () => {
+    const sombre = racine.dataset.theme !== 'dark';
+    appliquer(sombre);
+    // Navigation privée ou stockage bloqué : le choix vaut pour cette page
+    try {
+      localStorage.setItem('theme', sombre ? 'dark' : 'light');
+    } catch {}
+  });
+  // Changé dans un autre onglet
+  addEventListener('storage', (e) => e.key === 'theme' && appliquer(e.newValue === 'dark'));
+  // Page restaurée par « Retour »
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    try {
+      appliquer(localStorage.getItem('theme') === 'dark');
+    } catch {}
   });
 </script>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.5rem;
+    padding-block: 0.6rem;
+  }
+  .nom {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-left: 0.4rem;
+    font-family: var(--font-titre);
+    font-size: 1.3rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 99px;
+    font-weight: 550;
+    white-space: nowrap;
+    transition: background-color 160ms;
+  }
+  .nav:hover {
+    background: color-mix(in srgb, var(--color-case) 60%, transparent);
+  }
+  .nav[aria-current] {
+    background: var(--color-case);
+  }
+  nav {
+    margin-left: auto;
+  }
+  .theme {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    transition: background-color 160ms;
+  }
+  .theme:hover {
+    background: var(--color-case);
+  }
+  .soleil,
+  :global([data-theme='dark']) .lune {
+    display: none;
+  }
+  :global([data-theme='dark']) .soleil {
+    display: inline;
+  }
+  @media (max-width: 30rem) {
+    .nom {
+      padding-left: 0;
+      font-size: 1.1rem;
+    }
+    ul {
+      gap: 0;
+    }
+    .nav {
+      padding-inline: 0.45rem;
+      font-size: 0.9375rem;
+    }
+  }
+  @media (max-width: 27rem) {
+    .theme {
+      margin-left: auto;
+    }
+    nav {
+      order: 1;
+      width: 100%;
+      margin-left: -0.45rem;
+    }
+  }
+</style>

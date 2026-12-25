@@ -4,8 +4,10 @@
   "type": "job",
   "lieu": "Eysines",
   "dateDebut": "24/08/2026",
-  "dateFin": "Présent",
   "description": "Mise en rayon, rotation des produits frais et conseil client, en parallèle de mon master.",
-  "tags": ["Mise en rayon", "Conseil client"],
+  "tags": [
+    "Mise en rayon",
+    "Conseil client"
+  ],
   "order": 1
 }

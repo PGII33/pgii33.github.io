@@ -1,7 +1,10 @@
 ---
 titre: "Webtoon Resume"
+domaine: logiciel
+ordre: 7
 category: "independant"
-featured: false
+resume: "Découvrir des webtoons à travers les avis de mes amis et moi, triés par genre ou par statut."
+role: "Tout le site, ainsi qu'une partie des avis."
 dateDebut: "30/12/2023"
 dateFin: "12/04/2024"
 tags: ["Web", "Webtoon", "Avis"]
@@ -14,8 +17,12 @@ members:
   - "Micky MARI (dev)"
   - "Vincent BRUNEAU (avis)"
   - "Pandi (avis)"
-link: "https://pgii33.github.io/WebtoonResume/"
+liens:
+  - type: site
+    url: "https://pgii33.github.io/WebtoonResume/"
 cover: "../../assets/projets/webtoon-resume/cover.png"
+coverAlt: "Titre du site sur fond dégradé"
+vignette: "../../assets/projets/webtoon-resume/galerie1.png"
 galerie:
   - src: "../../assets/projets/webtoon-resume/galerie1.png"
     alt: "Catalogue de webtoons avec menu déroulant"

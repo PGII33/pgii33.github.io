@@ -1,188 +1,240 @@
 ---
-import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import BentoCard from '../../components/BentoCard.astro';
-import GalleryLightbox from '../../components/GalleryLightbox.astro';
+import Galerie from '../../components/Galerie.astro';
+import Lecteur from '../../components/Lecteur.astro';
+import TuileProjet from '../../components/TuileProjet.astro';
+import { CONTEXTES, DOMAINES, libelleLien, parOrdre } from '../../lib/domaines';
+import { periode } from '../../lib/dates';
 
 export async function getStaticPaths() {
   const projets = await getCollection('projets');
-  return projets.map((projet) => ({
-    params: { slug: projet.id },
-    props: { projet },
-  }));
+  return projets.map((projet) => ({ params: { slug: projet.id }, props: { projet } }));
 }
 
 const { projet } = Astro.props;
 const { Content } = await render(projet);
-const { titre, category, dateDebut, dateFin, members, link, tags, stack, cover, galerie } = projet.data;
+const d = projet.data;
 
-// Normalise les identifiants (minuscules + espaces remplacés par des tirets)
-const normalizeId = (str: string) => str.trim().toLowerCase().replace(/\s+/g, '-');
+// Équipe : "Nom (rôle)", complété par l'annuaire des collaborateurs
+const cle = (s: string) => s.trim().toLowerCase().replace(/\s+/g, '-');
+const annuaire = new Map((await getCollection('collaborateurs')).map((c) => [cle(c.id), c.data]));
+const equipe = d.members
+  .map((brut) => {
+    const [, nom, role] = brut.match(/^(.+?)(?:\s*\((.+)\))?$/)!;
+    const profil = annuaire.get(cle(nom));
+    return { nom: profil?.nom ?? nom, role, liens: profil?.liens ?? [], moi: cle(nom) === 'micky-mari' };
+  })
+  .filter((m) => !m.moi);
 
-// Chargement de l'annuaire des collaborateurs
-const allCollaborateurs = await getCollection('collaborateurs');
-const collabMap = new Map(
-  allCollaborateurs.map((c) => [normalizeId(c.id), c.data])
-);
-
-const resolvedMembers = members.map((raw) => {
-  // Sépare "PGII33 (dev)" -> pseudo: "PGII33", role: "dev"
-  const match = raw.match(/^(.+?)\s*\((.+)\)$/);
-  const pseudo = (match ? match[1] : raw).trim();
-  const role = match ? match[2].trim() : null;
-  const profile = collabMap.get(normalizeId(pseudo));
-
-  return {
-    pseudo,
-    role,
-    displayName: profile?.nom ?? pseudo,
-    liens: profile?.liens ?? [],
-  };
-});
-
-// Aplatit l'objet stack.competences ({ web, optimisation, ia, logiciel }) en un tableau
-const competencesList = stack?.competences
-  ? Object.values(stack.competences).flat()
-  : [];
-
-const allStackItems = [
-  ...(stack?.langages ?? []),
-  ...(stack?.technologies ?? []),
-  ...competencesList,
+const technique = [
+  ...d.stack.langages,
+  ...Object.values(d.stack.competences).flat(),
+  ...d.stack.technologies,
 ];
 
-const categoryMeta = {
-  pro: {
-    label: 'Projet Pro',
-    classes: 'border-accent/40 bg-accent/10 text-accent',
-  },
-  academique: {
-    label: 'Projet Académique',
-    classes: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-400',
-  },
-  independant: {
-    label: 'Projet Indépendant',
-    classes: 'border-border-subtle bg-white/5 text-text-muted',
-  },
-}[category];
+// La couverture ouvre la galerie, une seule fois
+const reprise = d.galerie.find((g) => g.src.src === d.cover.src);
+const images = [
+  { src: d.cover, alt: reprise?.alt ?? d.coverAlt ?? `Aperçu de ${d.titre}` },
+  ...d.galerie.filter((g) => g !== reprise),
+];
+
+const partage = await getImage({ src: d.vignette ?? d.cover, width: 1200, height: 630, fit: 'cover', format: 'png' });
+const musique = d.musique && (await getEntry(d.musique));
+const domaine = DOMAINES.find((x) => x.id === d.domaine)!;
+const voisins = (await getCollection('projets', (p) => p.data.domaine === d.domaine)).sort(parOrdre);
+const rang = voisins.findIndex((p) => p.id === projet.id);
+const suivants = [1, 2].map((n) => voisins[(rang + n) % voisins.length]);
 ---
 
-<BaseLayout title={`${titre} — Micky MARI`}>
-  <a href="/projets" class="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text-primary">
-    ← Retour aux projets
-  </a>
-
-  <div class="mt-4 flex flex-wrap items-center gap-3">
-    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{titre}</h1>
-    <span class={`rounded-full border px-3 py-0.5 font-mono text-xs uppercase ${categoryMeta.classes}`}>
-      {categoryMeta.label}
-    </span>
-  </div>
-
-  <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-    <!-- Colonne principale -->
-    <div class="space-y-8 lg:col-span-8">
-      {cover && (
-        <div class="overflow-hidden rounded-2xl border border-border-subtle bg-black/40">
-          <Image src={cover} alt={titre} class="aspect-video w-full object-cover" />
+<BaseLayout title={`${d.titre} : projet de Micky MARI`} description={d.resume} image={partage.src} imageAlt={images[0].alt}>
+  <div data-domaine={d.domaine}>
+    <Galerie images={images}>
+      <div class="tuile tete titre">
+        <a href="/projets/" class="retour" data-retour>Tous les projets</a>
+        <div>
+          <h1>{d.titre}</h1>
+          <p class="resume">{d.resume}</p>
         </div>
-      )}
-
-      <BentoCard class="p-6">
-        <h2 class="mb-4 text-lg font-semibold">À propos du projet</h2>
-        <div class="space-y-4 leading-relaxed text-text-muted">
-          <Content />
+        <div class="rangee">
+          {d.liens.map((l) => (
+            <a href={l.url} rel="noopener" class:list={['bouton', { doux: l.acces !== 'public' }]}>{libelleLien(l)}</a>
+          ))}
+          {d.accesNote && <p class="note">{d.accesNote}</p>}
+          {d.liens.some((l) => l.acces === 'prive') && <p class="note">Seuls ses membres peuvent ouvrir ce dépôt.</p>}
+          {d.liens.some((l) => l.acces === 'connexion') && <p class="note">GitLab de l'Université de Bordeaux : il faut un compte.</p>}
         </div>
-        {tags.length > 0 && (
-          <div class="mt-6 flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <span class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-muted">
-                {tag}
-              </span>
-            ))}
+      </div>
+
+      <Fragment slot="suite">
+        <div class="bento suite">
+          <div class="tuile role aplat">
+            <h2>Mon rôle</h2>
+            <p>{d.role}</p>
           </div>
-        )}
-      </BentoCard>
-
-      {galerie.length > 0 && (
-        <section>
-          <h2 class="mb-4 text-lg font-semibold">Galerie</h2>
-          <GalleryLightbox images={galerie} />
-        </section>
-      )}
-    </div>
-
-    <!-- Barre latérale métadonnées -->
-    <aside class="lg:col-span-4">
-      <BentoCard class="sticky top-24 space-y-5 p-6">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-text-muted">Détails</h2>
-
-        {(dateDebut || dateFin) && (
-          <div>
-            <p class="text-xs text-text-muted">Dates</p>
-            <p class="mt-1 font-mono text-sm">
-              {dateDebut ?? '?'} — {dateFin ?? '?'}
-            </p>
+          <div class="tuile quand">
+            <h2>{periode(d.dateDebut, d.dateFin)}</h2>
+            <p>Projet {CONTEXTES[d.category].toLowerCase()}{equipe.length === 0 && ', seul'}</p>
           </div>
-        )}
-
-        {allStackItems.length > 0 && (
-          <div class="space-y-3">
-            <p class="text-xs text-text-muted">Stack & Compétences</p>
-            <div class="flex flex-wrap gap-1.5">
-              {allStackItems.map((item) => (
-                <span class="rounded-md border border-border-subtle bg-white/5 px-2 py-0.5 font-mono text-[11px] text-text-primary">
-                  {item}
-                </span>
-              ))}
-            </div>
+        </div>
+        <div class="bento suite">
+          <div class="texte">
+            <div class="tuile"><h2 class="sr-only">Le projet</h2><div class="prose"><Content /></div></div>
+            {musique && (
+              <>
+                <Lecteur musiques={[musique]} class="morceau" />
+                <p class="partition"><a href={`/musiques/#${musique.id}`}>Sa partition et les autres morceaux</a></p>
+              </>
+            )}
           </div>
-        )}
+          <aside class="tuile details" aria-label="Détails du projet">
+            <h2>Technique</h2>
+            <p>{technique.join(', ')}.</p>
+            {equipe.length > 0 && (
+              <>
+                <h2>Avec</h2>
+                <ul>
+                  {equipe.map((m) => (
+                    <li>
+                      <span class="nom">{m.nom}</span>{m.role && `, ${m.role}`}
+                      {m.liens.length > 0 && (
+                        <span class="profils">
+                          {m.liens.map((l) => <a href={l.url} rel="noopener" aria-label={`${l.label} de ${m.nom}`}>{l.label}</a>)}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {d.tags.length > 0 && <><h2>Mots-clés</h2><p>{d.tags.join(', ')}.</p></>}
+          </aside>
+        </div>
+      </Fragment>
+    </Galerie>
 
-        {resolvedMembers.length > 0 && (
-          <div>
-            <p class="text-xs text-text-muted">Membres</p>
-            <ul class="mt-2 space-y-2.5 text-sm">
-              {resolvedMembers.map((member) => (
-                <li class="rounded-lg border border-border-subtle bg-white/[0.02] p-2.5">
-                  <div class="flex flex-wrap items-baseline justify-between gap-1.5">
-                    <span class="font-medium text-text-primary">{member.displayName}</span>
-                    {member.role && (
-                      <span class="font-mono text-[11px] text-text-muted">{member.role}</span>
-                    )}
-                  </div>
-                  {member.liens.length > 0 && (
-                    <div class="mt-1.5 flex flex-wrap gap-1.5">
-                      {member.liens.map((lien) => (
-                        <a
-                          href={lien.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="rounded border border-border-subtle bg-white/5 px-2 py-0.5 font-mono text-[10px] text-text-muted transition hover:border-accent/50 hover:text-accent"
-                        >
-                          {lien.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {link && (
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex w-full items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent/90"
-          >
-            Voir le projet →
-          </a>
-        )}
-      </BentoCard>
-    </aside>
+    <section class="aussi">
+      <h2>{domaine.id === 'logiciel' ? 'Dans la même catégorie' : `Aussi en ${domaine.nom.toLowerCase()}`}</h2>
+      <div class="grille">{suivants.map((p) => <TuileProjet projet={p} niveau="h3" />)}</div>
+    </section>
   </div>
 </BaseLayout>
+
+<script>
+  // Revient à la liste telle qu'elle était filtrée
+  try {
+    const filtre = sessionStorage.getItem('liste-projets');
+    if (filtre) document.querySelector<HTMLAnchorElement>('[data-retour]')!.search = filtre;
+  } catch {}
+</script>
+
+<style>
+  .retour {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.75rem;
+    margin-block: -0.6rem;
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .retour:hover {
+    text-decoration-thickness: 3px;
+  }
+  .titre h1 {
+    font-size: clamp(2.1rem, 3.9vw, 3.5rem);
+  }
+  .resume {
+    margin-top: 0.9rem;
+  }
+  .tete .note {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--color-texte-doux);
+  }
+  .suite {
+    margin-top: var(--jour);
+  }
+  .role {
+    background: var(--teinte);
+  }
+  .role p,
+  .quand p {
+    max-width: 46rem;
+    margin-top: 0.5rem;
+  }
+  .details h2 {
+    font-size: 1.2rem;
+  }
+  .details h2:not(:first-child) {
+    margin-top: 1.6rem;
+  }
+  .details p,
+  .details ul {
+    margin-top: 0.35rem;
+  }
+  .details li {
+    padding-block: 0.3rem;
+    line-height: 1.4;
+  }
+  .nom {
+    font-weight: 650;
+  }
+  .profils {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .profils a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--color-texte-doux);
+  }
+  .texte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--jour);
+    min-width: 0;
+  }
+  .texte > .tuile:only-child,
+  .morceau {
+    flex: 1;
+  }
+  .partition {
+    padding-inline: 0.5rem;
+  }
+  .aussi {
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+  }
+  .aussi > h2 {
+    margin: 0 0.5rem 1rem;
+    font-size: 1.75rem;
+  }
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(11rem, 19vw, 16rem);
+    gap: var(--jour);
+  }
+  @media (min-width: 52rem) {
+    .titre {
+      grid-column: span 5;
+    }
+    .role,
+    .texte {
+      grid-column: span 8;
+    }
+    .quand,
+    .details {
+      grid-column: span 4;
+    }
+    .grille {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

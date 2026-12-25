@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { periode, position } from '../lib/dates';
+
+interface Props {
+  etapes: (CollectionEntry<'experiences'> | CollectionEntry<'formations'>)[];
+  niveau?: 'h2' | 'h3';
+}
+const { etapes, niveau: Titre = 'h3' } = Astro.props;
+
+const NATURES = { job: 'Job étudiant', stage: 'Stage', benevolat: 'Bénévolat' } as const;
+const triees = [...etapes].sort(
+  (a, b) =>
+    Number(!b.data.dateFin) - Number(!a.data.dateFin) ||
+    (!a.data.dateFin && Number(b.collection === 'formations') - Number(a.collection === 'formations')) ||
+    position(b.data.dateDebut) - position(a.data.dateDebut)
+);
+---
+
+<ol class="tuile">
+  {triees.map((e) => {
+    const etude = e.collection === 'formations';
+    const d = e.data;
+    return (
+      <li>
+        <p class="quand">
+          <span>{periode(d.dateDebut, d.dateFin)}</span>
+          <span class:list={['nature', { etude, aplat: etude }]}>{etude ? 'Études' : NATURES[e.data.type]}</span>
+        </p>
+        <div>
+          <Titre class="titre">{d.titre}</Titre>
+          <p class="ou">{d.organisation}{d.lieu && `, ${d.lieu}`}</p>
+          <p class="quoi">
+            {d.description}{' '}
+            {etude && e.data.projet && <a href={`/projets/${e.data.projet.id}/`}>Le projet réalisé là-bas</a>}
+          </p>
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  ol {
+    padding-block: 0.6rem;
+  }
+  li {
+    display: grid;
+    gap: 0.4rem 2rem;
+    padding-block: 1.3rem;
+  }
+  li + li {
+    border-top: 2px solid var(--color-fond);
+  }
+  .quand {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+    line-height: 1.4;
+  }
+  .nature {
+    padding: 0.15rem 0.7rem;
+    border-radius: 99px;
+    font-size: 0.9375rem;
+    background: var(--color-fond);
+  }
+  .etude {
+    background: var(--color-jaune);
+  }
+  .titre {
+    font-size: 1.35rem;
+  }
+  .ou {
+    margin-top: 0.15rem;
+    font-weight: 550;
+  }
+  .quoi {
+    max-width: 44rem;
+    margin-top: 0.3rem;
+    color: var(--color-texte-doux);
+  }
+  .quoi a {
+    color: var(--color-texte);
+  }
+  @media (min-width: 48rem) {
+    li {
+      grid-template-columns: 13rem 1fr;
+    }
+    .quand {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

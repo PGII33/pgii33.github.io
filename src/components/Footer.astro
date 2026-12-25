@@ -1,20 +1,46 @@
 ---
-const year = new Date().getFullYear();
+import { CONTACTS } from '../lib/contacts';
+const annee = new Date().getFullYear();
 ---
 
-<footer class="mt-16 border-t border-border-subtle py-8">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-text-muted sm:flex-row sm:px-6">
-    <p>© {year} Micky MARI — Tous droits réservés</p>
-    <div class="flex items-center gap-6">
-      <a href="https://github.com/pgii33" target="_blank" rel="noopener noreferrer" class="hover:text-text-primary">
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/micky-mari/" target="_blank" rel="noopener noreferrer" class="hover:text-text-primary">
-        LinkedIn
-      </a>
-      <a href="mailto:micky.mari@etu.u-bordeaux.fr" class="hover:text-text-primary">
-        Email
-      </a>
-    </div>
+<footer class="cadre">
+  <div class="tuile encre aplat">
+    <h2>Écrivez-moi</h2>
+    <ul class="rangee">
+      {CONTACTS.map((c, i) => (
+        <li><a href={c.href} class:list={['bouton', { second: i }]} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>{c.label}</a></li>
+      ))}
+    </ul>
+  </div>
+  <div class="mentions">
+    <p>© {annee} Micky MARI. Mes morceaux et partitions se partagent avec mention de l'auteur, hors usage commercial.</p>
+    <p><a href="/jobs/">Mes jobs étudiants</a></p>
   </div>
 </footer>
+
+<style>
+  .tuile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+  .encre .second:not(:hover) {
+    background: rgb(255 255 255 / 0.13);
+    color: var(--color-case);
+  }
+  .mentions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    padding: 1rem 0.5rem 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--color-texte-doux);
+  }
+  .mentions a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+</style>

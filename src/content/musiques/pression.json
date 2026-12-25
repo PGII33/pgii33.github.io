@@ -1,8 +1,11 @@
 {
   "titre": "Pression",
   "author": "PGII",
-  "featured": false,
-  "audio": "/musiques/audio/PGII - Pression.wav",
+  "instrument": "Piano",
+  "order": 5,
+  "duree": 51,
+  "ecoute": "/musiques/ecoute/pression.mp3",
+  "wav": "/musiques/audio/PGII - Pression.wav",
   "sheet": "/musiques/sheets/PGII - Pression.pdf",
-  "order": 5
+  "partitionDate": "mars 2026"
 }

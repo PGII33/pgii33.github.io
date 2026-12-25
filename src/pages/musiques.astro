@@ -1,113 +1,149 @@
 ---
+import { statSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BentoCard from '../components/BentoCard.astro';
-import AudioPlayer from '../components/AudioPlayer.astro';
+import Lecteur from '../components/Lecteur.astro';
+import { minutes } from '../lib/dates';
 
-const allMusiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
-const featured = allMusiques.find((m) => m.data.featured) ?? allMusiques[0];
+const musiques = (await getCollection('musiques')).sort((a, b) => a.data.order - b.data.order);
+const poids = (chemin: string) => `${Math.round(statSync(`public${chemin}`).size / 1e6)} Mo`;
 ---
 
-<BaseLayout title="Musiques & Partitions — Micky MARI">
-  <h1 class="mb-8 text-3xl font-bold tracking-tight">Musiques & Partitions</h1>
+<BaseLayout
+  title="Musiques et partitions : Micky MARI"
+  description="Cinq morceaux de piano composés par Micky MARI (PGII), à écouter en ligne, avec les partitions PDF. Partage libre avec mention, hors usage commercial."
+>
+  <div class="bento">
+    <div class="tuile tete intro">
+      <h1>Musiques</h1>
+      <p>Composées au piano entre 2025 et 2026, sous le nom de PGII.</p>
+    </div>
+    <Lecteur musiques={musiques} class="grand" />
+  </div>
 
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-    <!-- Lecteur principal -->
-    <BentoCard class="flex flex-col justify-between p-6 lg:col-span-5">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-wider text-accent">À l'écoute</span>
-        <h2 id="featured-track-title" class="mt-1 text-2xl font-semibold">
-          {featured.data.titre}
-        </h2>
-        <p id="featured-track-author" class="text-sm text-text-muted">
-          par {featured.data.author}
-        </p>
-      </div>
-
-      <AudioPlayer src={featured.data.audio} class="my-6" />
-
-      <div class="space-y-3">
-        <a
-          id="featured-track-sheet"
-          href={featured.data.sheet ?? '#'}
-          download
-          class={`inline-flex w-full items-center justify-center rounded-lg border border-border-subtle bg-white/5 px-4 py-2.5 text-sm font-medium transition hover:bg-white/10 ${
-            featured.data.sheet ? '' : 'hidden'
-          }`}
-        >
-          Télécharger la partition (PDF) ↓
-        </a>
-        <p class="text-center text-xs text-text-muted">
-          Partage autorisé avec mention de l'auteur.
-        </p>
-      </div>
-    </BentoCard>
-
-    <!-- Bibliothèque & Transcriptions élargie -->
-    <BentoCard class="p-6 lg:col-span-7">
-      <h2 class="mb-4 text-lg font-semibold">Bibliothèque & Transcriptions</h2>
-      <ul class="divide-y divide-border-subtle">
-        {allMusiques.map((track) => (
-          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+  <div class="bento morceaux">
+    {musiques.map((m) => {
+      const { titre, duree, sheet, wav, partitionDate, note, projet } = m.data;
+      return (
+        <article class="tuile morceau" id={m.id} data-piste={m.id}>
+          <div class="ligne">
             <div>
-              <p class="font-medium text-text-primary">{track.data.titre}</p>
-              <p class="text-xs text-text-muted">par {track.data.author}</p>
+              <h2>{titre}</h2>
+              <p class="duree">{minutes(duree)}{partitionDate && `, partition de ${partitionDate}`}</p>
             </div>
-            <div class="flex items-center gap-3">
-              <button
-                type="button"
-                data-audio-src={track.data.audio}
-                data-audio-title={track.data.titre}
-                data-audio-author={track.data.author}
-                data-audio-sheet={track.data.sheet ?? ''}
-                class="track-play-btn rounded-md border border-border-subtle px-3 py-1.5 text-xs font-medium text-text-primary transition hover:border-accent/50 hover:text-accent"
-              >
-                ▶ Écouter
-              </button>
-              {track.data.sheet && (
-                <a
-                  href={track.data.sheet}
-                  download
-                  class="rounded-md bg-white/5 px-3 py-1.5 text-xs font-medium text-text-muted transition hover:bg-white/10 hover:text-text-primary"
-                >
-                  PDF ↓
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </BentoCard>
+            <button type="button" class="lancer" data-choisir={m.id} aria-label={`Lire ${titre}`}>
+              <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor">
+                <path class="i-lire" d="M3.5 1.5v13l11-6.5z"></path>
+                <path class="i-pause" d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"></path>
+              </svg>
+            </button>
+          </div>
+          {note && <p>{note} {projet && <a href={`/projets/${projet.id}/`}>Voir le jeu</a>}</p>}
+          <p class="rangee">
+            {sheet && <a href={sheet} class="bouton" target="_blank" rel="noopener" aria-label={`Partition de ${titre} (PDF, nouvel onglet)`}>Partition</a>}
+            <a href={wav} class="bouton doux" download aria-label={`Télécharger ${titre} en WAV, ${poids(wav)}`}>WAV, {poids(wav)}</a>
+          </p>
+        </article>
+      );
+    })}
+    <div class="tuile licence aplat">
+      <h2>Servez-vous</h2>
+      <p>Audio et partitions : jouez-les, partagez-les, reprenez-les dans vos projets, en citant PGII (Micky MARI). Pas d'usage commercial.</p>
+    </div>
   </div>
 </BaseLayout>
 
-<script>
-  const titleEl = document.getElementById('featured-track-title');
-  const authorEl = document.getElementById('featured-track-author');
-  const sheetEl = document.getElementById('featured-track-sheet') as HTMLAnchorElement | null;
-  const audioEl = document.querySelector('audio');
-
-  document.querySelectorAll<HTMLButtonElement>('.track-play-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const { audioSrc, audioTitle, audioAuthor, audioSheet } = btn.dataset;
-
-      if (titleEl && audioTitle) titleEl.textContent = audioTitle;
-      if (authorEl && audioAuthor) authorEl.textContent = `par ${audioAuthor}`;
-
-      if (sheetEl) {
-        if (audioSheet) {
-          sheetEl.href = audioSheet;
-          sheetEl.classList.remove('hidden');
-        } else {
-          sheetEl.classList.add('hidden');
-        }
-      }
-
-      if (audioEl && audioSrc) {
-        audioEl.src = audioSrc;
-        audioEl.load();
-        audioEl.play().catch(() => {});
-      }
-    });
-  });
-</script>
+<style>
+  .grand {
+    min-height: 21rem;
+  }
+  .morceau {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    scroll-margin-top: 1rem;
+    transition: background-color 200ms;
+  }
+  .morceau[data-courante],
+  .morceau:target {
+    background: var(--color-jaune);
+    color: var(--color-encre);
+    --color-case: #ffffff;
+    --color-texte: #171a2e;
+  }
+  .morceau[data-courante] .doux:not(:hover),
+  .morceau:target .doux:not(:hover) {
+    background: var(--color-case);
+  }
+  .ligne {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .ligne > div {
+    min-width: 0;
+  }
+  .duree {
+    margin-top: 0.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .lancer {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--color-bleu);
+    color: #fff;
+    transition: background-color 160ms;
+  }
+  .lancer:hover {
+    background: var(--color-encre);
+  }
+  .i-pause,
+  [data-joue] .i-lire {
+    display: none;
+  }
+  [data-joue] .i-pause {
+    display: inline;
+  }
+  .licence {
+    background: var(--color-menthe);
+  }
+  .licence p {
+    margin-top: 0.6rem;
+  }
+  @media (min-width: 52rem) {
+    .intro {
+      grid-column: span 4;
+    }
+    .grand {
+      grid-column: span 8;
+    }
+    .morceau,
+    .licence {
+      grid-column: span 6;
+    }
+  }
+  @media (min-width: 72rem) {
+    .morceau,
+    .licence {
+      grid-column: span 4;
+    }
+    .morceau:nth-child(2) {
+      grid-column: span 5;
+    }
+    .morceau:nth-child(3) {
+      grid-column: span 3;
+    }
+    .morceau:nth-child(4) {
+      grid-column: span 5;
+    }
+    .morceau:nth-child(5) {
+      grid-column: span 3;
+    }
+  }
+</style>

@@ -1,89 +1,192 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import TuileProjet from '../../components/TuileProjet.astro';
+import { CONTEXTES, DOMAINES, parOrdre } from '../../lib/domaines';
+import { tailles } from '../../lib/tuiles';
 
-const allProjets = await getCollection('projets');
-
-const categories = [
-  {
-    id: 'pro',
-    label: 'Projets Pro',
-    dotClass: 'bg-accent',
-    items: allProjets.filter((p) => p.data.category === 'pro'),
-  },
-  {
-    id: 'academique',
-    label: 'Projets Académiques',
-    dotClass: 'bg-emerald-400',
-    items: allProjets.filter((p) => p.data.category === 'academique'),
-  },
-  {
-    id: 'independant',
-    label: 'Projets Indépendants',
-    dotClass: 'bg-white/30',
-    items: allProjets.filter((p) => p.data.category === 'independant'),
-  },
-].filter((cat) => cat.items.length > 0);
+// Le n° 1 de chaque domaine, puis les n° 2… : les domaines se mélangent
+const rang = (id: string) => DOMAINES.findIndex((d) => d.id === id);
+const projets = (await getCollection('projets')).sort(
+  (a, b) => parOrdre(a, b) || rang(a.data.domaine) - rang(b.data.domaine)
+);
+const formes = tailles(projets.length);
+const domaines = DOMAINES.filter((d) => projets.some((p) => p.data.domaine === d.id));
+const contextes = Object.entries(CONTEXTES)
+  .map(([id, nom]) => ({ id, nom }))
+  .filter((c) => projets.some((p) => p.data.category === c.id));
 ---
 
-<BaseLayout title="Projets — Micky MARI">
-  <h1 class="text-3xl font-bold tracking-tight">Projets</h1>
-  <p class="mt-2 text-text-muted">Sélection de projets professionnels, académiques et indépendants.</p>
+<BaseLayout
+  title="Projets : Micky MARI"
+  description={`${projets.length} projets de Micky MARI, à la fac ou sur son temps libre : optimisation, jeux vidéo, web, logiciels et données.`}
+>
+  <div class="tuile haut">
+    <h1>Projets</h1>
+    <form class="filtres" data-filtres hidden>
+      <fieldset>
+        <legend class="sr-only">Domaine</legend>
+        <label><input type="radio" name="domaine" value="" checked /><span>Tous</span></label>
+        {domaines.map((d) => (
+          <label data-domaine={d.id}><input type="radio" name="domaine" value={d.id} /><span>{d.court}</span></label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend class="sr-only">Contexte</legend>
+        <label><input type="radio" name="contexte" value="" checked /><span>Tous</span></label>
+        {contextes.map((c) => (
+          <label><input type="radio" name="contexte" value={c.id} /><span>{c.nom}</span></label>
+        ))}
+      </fieldset>
+      <p role="status" data-compte>{projets.length} projets</p>
+    </form>
+  </div>
 
-  <!-- Filtres (affichés uniquement pour les catégories non vides) -->
-  {categories.length > 0 && (
-    <div class="mt-6 flex flex-wrap gap-2" role="tablist">
-      <button
-        data-filter="all"
-        class="filter-btn rounded-full border border-accent bg-accent/15 px-4 py-1.5 text-sm font-medium text-accent"
-      >
-        Tous ({allProjets.length})
-      </button>
-      {categories.map((cat) => (
-        <button
-          data-filter={cat.id}
-          class="filter-btn rounded-full border border-border-subtle bg-white/5 px-4 py-1.5 text-sm font-medium text-text-muted hover:text-text-primary"
-        >
-          {cat.label} ({cat.items.length})
-        </button>
-      ))}
-    </div>
-  )}
-
-  <!-- Sections de projets (affichage identique pour toutes les catégories) -->
-  {categories.map((cat) => (
-    <section data-section={cat.id} class="mt-12 first:mt-10">
-      <h2 class="mb-4 flex items-center gap-2.5 text-lg font-semibold">
-        <span class={`h-4 w-1 rounded-full ${cat.dotClass}`}></span>
-        {cat.label}
-      </h2>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {cat.items.map((projet) => <ProjectCard projet={projet} />)}
-      </div>
-    </section>
-  ))}
-
-  <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-    const sections = document.querySelectorAll<HTMLElement>('[data-section]');
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('border-accent', active);
-          b.classList.toggle('bg-accent/15', active);
-          b.classList.toggle('text-accent', active);
-          b.classList.toggle('border-border-subtle', !active);
-          b.classList.toggle('bg-white/5', !active);
-          b.classList.toggle('text-text-muted', !active);
-        });
-        sections.forEach((sec) => {
-          sec.classList.toggle('hidden', filter !== 'all' && sec.dataset.section !== filter);
-        });
-      });
-    });
-  </script>
+  <div class="grille">
+    {projets.map((p, i) => (
+      <TuileProjet projet={p} taille={formes[i]} data-projet={p.id} data-contexte={p.data.category} />
+    ))}
+  </div>
+  <p class="tuile vide" data-vide hidden>Aucun projet ne croise ces deux filtres. <button type="button" class="bouton" data-raz>Tout afficher</button></p>
 </BaseLayout>
+
+<script>
+  import { tailles } from '../../lib/tuiles';
+
+  const form = document.querySelector<HTMLFormElement>('[data-filtres]')!;
+  const tuiles = [...document.querySelectorAll<HTMLElement>('[data-projet]')];
+  const compte = document.querySelector('[data-compte]')!;
+  const vide = document.querySelector<HTMLElement>('[data-vide]')!;
+
+  function appliquer() {
+    const f = new FormData(form);
+    const domaine = f.get('domaine');
+    const contexte = f.get('contexte');
+    const gardes = tuiles.filter((t) => {
+      const garde = (!domaine || t.dataset.domaine === domaine) && (!contexte || t.dataset.contexte === contexte);
+      t.hidden = !garde;
+      return garde;
+    });
+    const total = gardes.length;
+    // La grille se recompose pour rester pleine
+    tailles(total).forEach((taille, i) => (gardes[i].dataset.taille = taille));
+    compte.textContent = total > 1 ? `${total} projets` : `${total} projet`;
+    vide.hidden = total > 0;
+    const url = new URL(location.href);
+    for (const [cle, v] of [['domaine', domaine], ['contexte', contexte]] as const) {
+      if (v) url.searchParams.set(cle, String(v));
+      else url.searchParams.delete(cle);
+    }
+    history.replaceState(history.state, '', url);
+    // Les fiches y lisent où revenir
+    try {
+      sessionStorage.setItem('liste-projets', url.search);
+    } catch {}
+  }
+
+  function depuisUrl() {
+    const q = new URLSearchParams(location.search);
+    for (const nom of ['domaine', 'contexte']) {
+      const boutons = [...form.querySelectorAll<HTMLInputElement>(`[name="${nom}"]`)];
+      (boutons.find((b) => b.value === q.get(nom)) ?? boutons[0]).checked = true;
+    }
+    appliquer();
+  }
+
+  form.hidden = false;
+  form.addEventListener('change', appliquer);
+  document.querySelector('[data-raz]')!.addEventListener('click', () => {
+    form.reset();
+    appliquer();
+    form.querySelector('input')!.focus();
+  });
+  // pageshow passe après la restauration des champs par le navigateur
+  addEventListener('pageshow', depuisUrl);
+</script>
+
+<style>
+  .haut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.7rem);
+  }
+  .filtres:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+  label span {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 99px;
+    background: var(--color-fond);
+    font-weight: 550;
+    line-height: 1.2;
+    transition: background-color 160ms;
+  }
+  label:hover span {
+    background: color-mix(in srgb, var(--color-fond), var(--color-texte) 12%);
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label input:checked + span {
+    background: var(--teinte, var(--color-texte));
+    box-shadow: inset 0 0 0 2px var(--color-texte);
+  }
+  label[data-domaine] input:checked + span {
+    color: var(--color-encre);
+  }
+  label:not([data-domaine]) input:checked + span {
+    color: var(--color-case);
+  }
+  input:focus-visible + span {
+    outline: 3px solid var(--color-texte);
+    outline-offset: 3px;
+  }
+  .filtres p {
+    min-width: 5.5rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-texte-doux);
+  }
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(9.5rem, 17vw, 14.5rem);
+    grid-auto-flow: dense;
+    gap: var(--jour);
+    margin-top: var(--jour);
+  }
+  .vide:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  @media (min-width: 52rem) {
+    .grille {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

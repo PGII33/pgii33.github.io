@@ -1,8 +1,11 @@
 {
   "titre": "Déclin",
   "author": "PGII",
-  "featured": false,
-  "audio": "/musiques/audio/PGII - Déclin.wav",
+  "instrument": "Piano",
+  "order": 3,
+  "duree": 89,
+  "ecoute": "/musiques/ecoute/declin.mp3",
+  "wav": "/musiques/audio/PGII - Déclin.wav",
   "sheet": "/musiques/sheets/PGII - Déclin.pdf",
-  "order": 3
+  "partitionDate": "novembre 2025"
 }

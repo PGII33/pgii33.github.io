@@ -1,7 +1,10 @@
 ---
 titre: "Djinn Kiosk"
+domaine: logiciel
+ordre: 1
 category: "academique"
-featured: false
+resume: "Borne de commande pour restaurant rapide, côté client et côté administration. Fait en Suède, à six."
+role: "Surtout l'administration : menu, mode édition, gestion des catégories et écran de connexion."
 dateDebut: "07/04/2026"
 dateFin: "02/06/2026"
 tags: ["Borne de commande", "Travail en équipe", "Suède", "Université"]
@@ -11,7 +14,8 @@ stack:
   competences:
     logiciel: ["JavaFX", "JDBC", "MySQL"]
 members: ["Micky MARI", "Vincent BRUNEAU", "Ali Mohammed Ahmed", "Jeremy Hernandez", "Tristan Fellbaum", "Redawan Habib Roddro"]
-link: ""
+liens: []
+accesNote: "Le code est sur le GitLab de Linnaeus University, réservé aux comptes de l'université."
 cover: "../../assets/projets/djinn-kiosk/cover.png"
 galerie:
   - src: "../../assets/projets/djinn-kiosk/cover.png"

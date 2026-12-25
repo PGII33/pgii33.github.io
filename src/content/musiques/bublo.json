@@ -1,8 +1,13 @@
 {
   "titre": "Bublo",
   "author": "PGII",
-  "featured": false,
-  "audio": "/musiques/audio/PGII - Bublo.wav",
+  "instrument": "Piano",
+  "order": 2,
+  "duree": 99,
+  "ecoute": "/musiques/ecoute/bublo.mp3",
+  "wav": "/musiques/audio/PGII - Bublo.wav",
   "sheet": "/musiques/sheets/PGII - Bublo.pdf",
-  "order": 2
+  "partitionDate": "mai 2025",
+  "note": "Composé pour le jeu Bublo. Un autre membre de l'équipe en a fait le remix intégré au jeu.",
+  "projet": "bublo"
 }

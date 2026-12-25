@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page introuvable : Micky MARI" description="Cette page n'existe pas ou n'existe plus.">
+  <div class="tuile tete">
+    <div>
+      <h1>Cette page n'existe pas</h1>
+      <p>Le lien est peut-être ancien, ou l'adresse mal recopiée.</p>
+    </div>
+    <div class="rangee">
+      <a href="/" class="bouton">Accueil</a>
+      <a href="/projets/" class="bouton doux">Projets</a>
+      <a href="/musiques/" class="bouton doux">Musiques</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tete {
+    flex: 1;
+    max-height: 32rem;
+  }
+  p {
+    margin-top: 1rem;
+  }
+</style>

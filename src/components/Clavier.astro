@@ -1,0 +1,64 @@
+---
+/** Clavier de piano. src/scripts/lecteur.ts allume les touches jouées. */
+interface Props {
+  /** Hauteurs MIDI à couvrir */
+  hauteurs: number[];
+}
+const { hauteurs } = Astro.props;
+const NOIRES = [1, 3, 6, 8, 10];
+const noire = (n: number) => NOIRES.includes(n % 12);
+let bas = Math.min(...hauteurs);
+let haut = Math.max(...hauteurs);
+// Le clavier commence par un do ou un fa et finit par un si ou un mi : pas de touche noire coupée
+while (![0, 5].includes(bas % 12)) bas--;
+while (![11, 4].includes(haut % 12)) haut++;
+
+let blanches = 0;
+const touches = Array.from({ length: haut - bas + 1 }, (_, i) => bas + i).map((n) =>
+  noire(n) ? { n, rang: blanches } : { n, rang: blanches++, blanche: true }
+);
+---
+
+<div class="clavier" data-clavier aria-hidden="true" style={`--n:${blanches}`}>
+  {touches.filter((t) => t.blanche).map((t) => <i data-touche={t.n} />)}
+  {touches.filter((t) => !t.blanche).map((t) => <b data-touche={t.n} style={`--rang:${t.rang}`} />)}
+</div>
+
+<style>
+  .clavier {
+    --l: calc(100% / var(--n));
+    position: relative;
+    pointer-events: none;
+    display: flex;
+    overflow: hidden;
+    border-radius: 0 0 14px 14px;
+  }
+  i,
+  b {
+    transition: background-color 280ms ease-out, transform 280ms ease-out;
+    transform-origin: top;
+  }
+  i {
+    flex: 1;
+    margin-inline: clamp(0.5px, 0.1vw, 1.5px);
+    border-radius: 0 0 clamp(3px, 0.6vw, 9px) clamp(3px, 0.6vw, 9px);
+    background: linear-gradient(rgb(23 26 46 / 0.16), transparent 14%) var(--color-case);
+  }
+  b {
+    position: absolute;
+    top: 0;
+    left: calc(var(--rang) * var(--l) - var(--l) * 0.3);
+    width: calc(var(--l) * 0.6);
+    height: 60%;
+    border-radius: 0 0 clamp(2px, 0.4vw, 6px) clamp(2px, 0.4vw, 6px);
+    background-color: var(--color-texte);
+  }
+  [data-jouee] {
+    background-color: var(--color-jaune);
+    transform: scaleY(0.98);
+    transition-duration: 30ms;
+  }
+  b[data-jouee] {
+    background-color: #ff9a3d;
+  }
+</style>

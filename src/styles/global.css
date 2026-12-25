@@ -1,28 +1,278 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg-base: #0A0A0B;
-  --color-bg-card: #141417;
-  --color-bg-card-hover: #1C1C21;
-  --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-accent: #3B82F6;
-  --color-text-primary: #FAFAFA;
-  --color-text-muted: #A1A1AA;
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
 
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+@font-face {
+  font-family: "Onest";
+  src: url("../assets/fonts/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Onest", system-ui, sans-serif;
+  --font-titre: "Bricolage Grotesque", "Onest", system-ui, sans-serif;
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --color-fond: #dfe3f3;
+    --contour: #171a2e;
+    /* Les mêmes dans les deux thèmes */
+    --color-encre: #171a2e;
+    --color-bleu: #3540d6;
+    --color-jaune: #ffd35c;
+    --color-corail: #ffb09c;
+    --color-menthe: #bfe8d2;
+    accent-color: var(--color-bleu);
+    scrollbar-color: var(--color-texte-doux) var(--color-fond);
+    --gouttiere: clamp(12px, 2.4vw, 36px);
+    --jour: clamp(12px, 1.2vw, 16px);
+    --rayon: clamp(24px, 2.4vw, 30px);
+    --marge: clamp(22px, 2.2vw, 32px);
+  }
+
+  /* Les aplats de couleur gardent leur texte foncé dans les deux thèmes */
+  :root,
+  .aplat {
+    --color-case: #ffffff;
+    --color-texte: #171a2e;
+    --color-texte-doux: #4d5270;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-fond: #10121e;
+    --color-case: #20243a;
+    --color-texte: #eef0fa;
+    --color-texte-doux: #b3b8d4;
+    --contour: #eef0fa;
+  }
+  .aplat {
+    color: var(--color-texte);
+  }
+
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
   }
 
   body {
-    @apply bg-bg-base text-text-primary font-sans antialiased;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background: var(--color-fond);
+    color: var(--color-texte);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-texte);
+    color: var(--color-fond);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.04;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:not([class]) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:not([class]):hover {
+    text-decoration-thickness: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--foyer, var(--color-texte));
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .cadre {
+    width: 100%;
+    max-width: calc(1360px + 2 * var(--gouttiere));
+    margin-inline: auto;
+    padding-inline: var(--gouttiere);
+  }
+
+  /* La grille : douze colonnes sur grand écran, une seule sur téléphone */
+  .bento {
+    display: grid;
+    gap: var(--jour);
+  }
+  .bento + .bento,
+  .bento + .tuile,
+  .tuile + .bento {
+    margin-top: var(--jour);
+  }
+  @media (min-width: 52rem) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .tuile {
+    position: relative;
+    min-width: 0;
+    padding: var(--marge);
+    border-radius: var(--rayon);
+    background: var(--color-case);
+  }
+  .tuile h2 {
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  }
+  .encre {
+    background: var(--color-encre);
+    color: #fff;
+    --foyer: var(--color-jaune);
+  }
+
+  [data-theme="dark"] .encre {
+    background: #2c3152;
+  }
+
+  /* Un seul lien pour toute la case */
+  .ouvre::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .ouvre:focus-visible {
+    outline: none;
+  }
+  .tuile:has(.ouvre:focus-visible) {
+    outline: 3px solid var(--contour);
+    outline-offset: 3px;
+  }
+
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: fit-content;
+    min-height: 3rem;
+    padding: 0.5rem 1.35rem;
+    border-radius: 99px;
+    background: var(--color-texte);
+    color: var(--color-case);
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 160ms, color 160ms;
+  }
+  .bouton:hover {
+    background: var(--color-bleu);
+    color: #fff;
+  }
+  .doux {
+    background: var(--color-fond);
+    color: var(--color-texte);
+  }
+  .doux:hover {
+    background: var(--color-texte);
+    color: var(--color-case);
+  }
+  .encre .bouton:not(.doux) {
+    background: var(--color-case);
+    color: var(--color-texte);
+  }
+  .encre .bouton:hover {
+    background: var(--color-jaune);
+    color: var(--color-texte);
+  }
+
+  .rangee {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  [data-domaine="optimisation"] {
+    --teinte: var(--color-jaune);
+  }
+  [data-domaine="jeux"] {
+    --teinte: var(--color-corail);
+  }
+  [data-domaine="logiciel"] {
+    --teinte: var(--color-menthe);
+  }
+
+  /* Ouverture des pages intérieures */
+  .tete {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .tete p {
+    max-width: 38rem;
+    font-size: 1.125rem;
+  }
+
+  /* Texte long venu du Markdown */
+  .prose {
+    max-width: 44rem;
+  }
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose h2,
+  .prose h3 {
+    margin-top: 1.8em;
+    font-size: 1.25rem;
+  }
+  .prose code {
+    padding: 0.1em 0.4em;
+    border-radius: 6px;
+    background: var(--color-fond);
+    font-size: 0.9em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
   }
 }

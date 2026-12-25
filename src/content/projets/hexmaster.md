@@ -1,7 +1,10 @@
 ---
 titre: "HexMaster"
+domaine: jeux
+ordre: 2
 category: "independant"
-featured: false
+resume: "Stratégie au tour par tour sur grille hexagonale : 38 unités, 5 factions, 30 niveaux de campagne."
+role: "Développement et game design, avec l'assistance d'une IA générative. Mathis et Vincent ont aidé à concevoir les unités."
 dateDebut: "29/08/2025"
 dateFin: "13/03/2026"
 tags: ["Jeu vidéo", "Stratégie"]
@@ -15,8 +18,13 @@ members:
   - "Mathis JOUSON (conception des unités, bêta-test)"
   - "Vincent BRUNEAU (conception des unités, bêta-test)"
   - "Anaëlle (FAN)"
-link: "https://github.com/PGII33/HexMaster/releases"
+liens:
+  - type: telecharger
+    url: "https://github.com/PGII33/HexMaster/releases"
+    label: "Télécharger (Windows)"
 cover: "../../assets/projets/hexmaster/cover.png"
+coverAlt: "Logo d'HexMaster"
+vignette: "../../assets/projets/hexmaster/galerie5.png"
 galerie:
   - src: "../../assets/projets/hexmaster/galerie1.png"
     alt: "Menu principal"

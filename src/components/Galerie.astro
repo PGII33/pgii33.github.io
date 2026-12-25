@@ -1,0 +1,194 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** La première image est la couverture, affichée en grand */
+  images: { src: ImageMetadata; alt: string }[];
+}
+const { images } = Astro.props;
+const grandes = await Promise.all(
+  images.map((i) => getImage({ src: i.src, width: Math.min(2000, i.src.width), format: 'webp' }))
+);
+const [premiere, ...autres] = images;
+---
+
+<div class="bento ouverture">
+  <slot />
+  <figure class="tuile premiere">
+    <a href={grandes[0].src} data-agrandir data-alt={premiere.alt} aria-label={`Agrandir : ${premiere.alt}`}>
+      <Image src={premiere.src} alt={premiere.alt} widths={[400, 800, 1200]} sizes="(min-width: 52rem) 57vw, 96vw" loading="eager" fetchpriority="high" />
+    </a>
+  </figure>
+</div>
+<slot name="suite" />
+{autres.length > 0 && (
+  <div class="autres" data-n={autres.length}>
+    {autres.map((img, i) => (
+      <figure class="tuile">
+        <a href={grandes[i + 1].src} data-agrandir data-alt={img.alt} aria-label={`Agrandir : ${img.alt}`}>
+          <Image src={img.src} alt="" widths={[400, 800]} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 47vw, 94vw" />
+        </a>
+        <figcaption>{img.alt}</figcaption>
+      </figure>
+    ))}
+  </div>
+)}
+
+<dialog class="aplat" aria-label="Images du projet">
+  <div class="scene"><img alt="" /></div>
+  <div class="commandes encre aplat">
+    <p aria-live="polite"></p>
+    <a class="bouton" target="_blank" rel="noopener" data-original>Image seule</a>
+    <button type="button" class="bouton" data-pas="-1">Précédente</button>
+    <button type="button" class="bouton" data-pas="1">Suivante</button>
+    <form method="dialog"><button class="bouton" autofocus>Fermer</button></form>
+  </div>
+</dialog>
+
+<script>
+  // Sans JavaScript, chaque vignette ouvre simplement l'image.
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('[data-agrandir]')];
+  const dialogue = document.querySelector('dialog')!;
+  const image = dialogue.querySelector('img')!;
+  const legende = dialogue.querySelector('p')!;
+  const original = dialogue.querySelector<HTMLAnchorElement>('[data-original]')!;
+  const pas = dialogue.querySelectorAll<HTMLButtonElement>('[data-pas]');
+  let i = 0;
+
+  function montrer(n: number) {
+    i = (n + liens.length) % liens.length;
+    const { href, dataset } = liens[i];
+    image.src = href;
+    image.alt = dataset.alt!;
+    original.href = href;
+    legende.textContent = liens.length > 1 ? `${dataset.alt} (${i + 1} sur ${liens.length})` : dataset.alt!;
+  }
+
+  liens.forEach((lien, n) =>
+    lien.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      montrer(n);
+      dialogue.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    })
+  );
+  pas.forEach((b) => {
+    b.hidden = liens.length < 2;
+    b.addEventListener('click', () => montrer(i + Number(b.dataset.pas)));
+  });
+  dialogue.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    liens[i].focus();
+  });
+  dialogue.addEventListener('keydown', (e) => {
+    if (liens.length < 2) return;
+    if (e.key === 'ArrowLeft') montrer(i - 1);
+    if (e.key === 'ArrowRight') montrer(i + 1);
+  });
+  dialogue.addEventListener('click', (e) => {
+    if ((e.target as Element).matches('dialog, .scene')) dialogue.close();
+  });
+
+  // Balayage au doigt, sauf pendant un zoom
+  let depart: number | null = null;
+  dialogue.addEventListener('touchstart', (e) => {
+    depart = e.touches.length === 1 && (visualViewport?.scale ?? 1) === 1 ? e.touches[0].clientX : null;
+  }, { passive: true });
+  dialogue.addEventListener('touchend', (e) => {
+    if (depart === null || liens.length < 2) return;
+    const d = e.changedTouches[0].clientX - depart;
+    if (Math.abs(d) > 50) montrer(i + (d < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .premiere {
+    min-height: 15rem;
+    padding: 0;
+    overflow: hidden;
+  }
+  a[data-agrandir] {
+    display: block;
+    cursor: zoom-in;
+  }
+  a:focus-visible {
+    outline-offset: -5px;
+    border-radius: var(--rayon);
+  }
+  .premiere :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .autres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--jour);
+    margin-top: var(--jour);
+  }
+  .autres .tuile {
+    padding: 10px 10px 1rem;
+  }
+  .autres :global(img) {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    border-radius: calc(var(--rayon) - 10px);
+    object-fit: cover;
+    object-position: top;
+    transition: opacity 160ms;
+  }
+  figcaption {
+    margin: 0.75rem 0.75rem 0;
+    line-height: 1.4;
+  }
+  a[data-agrandir]:hover :global(img) {
+    opacity: 0.88;
+  }
+  @media (min-width: 52rem) {
+    .premiere {
+      grid-column: span 7;
+      min-height: 27rem;
+    }
+  }
+  dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    background: var(--color-texte);
+    color: var(--color-case);
+    --foyer: var(--color-jaune);
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .scene {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: clamp(0rem, 2vw, 1.5rem);
+  }
+  .scene img {
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .commandes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem var(--gouttiere) 1.1rem;
+  }
+  .commandes p {
+    flex: 1 1 18rem;
+    line-height: 1.4;
+  }
+</style>

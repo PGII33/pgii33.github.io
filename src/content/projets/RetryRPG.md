@@ -1,7 +1,10 @@
 ---
 titre: "Retry RPG"
+domaine: jeux
+ordre: 3
 category: "independant"
-featured: false
+resume: "RPG textuel qui se joue dans le navigateur : à la mort du personnage, la génération suivante reprend."
+role: "Direction et game design : je décide des mécaniques, rédige les tickets et teste. Le code est écrit par l'IA."
 dateDebut: "15/11/2026"
 dateFin: "En cours"
 tags: ["Jeu vidéo", "RPG", "Développement assisté par IA"]
@@ -13,8 +16,11 @@ stack:
 members:
   - "Micky MARI (direction, game design)"
   - "Vincent BRUNEAU (contributeur)"
-link: "https://pgii33.github.io/RetryRPG/"
+liens:
+  - type: jouer
+    url: "https://pgii33.github.io/RetryRPG/"
 cover: "../../assets/projets/retryrpg/cover.png"
+coverAlt: "Résumé du personnage et journal de vie"
 galerie:
   - src: "../../assets/projets/retryrpg/galerie1.png"
     alt: "Plateau principal"

@@ -1,7 +1,10 @@
 ---
 titre: "Labyrinth"
+domaine: optimisation
+ordre: 5
 category: "academique"
-featured: false
+resume: "Générer des labyrinthes, les analyser et regarder des visiteurs en chercher la sortie."
+role: "Visites du labyrinthe (main droite et ses variantes), générateur « by path » et écriture des labyrinthes dans des fichiers."
 dateDebut: "18/09/2024"
 dateFin: "14/03/2025"
 tags: ["Algorithmique", "Graphes", "Université"]
@@ -11,21 +14,24 @@ stack:
   competences:
     logiciel: ["SDL2"]
 members: ["Micky MARI", "Vincent BRUNEAU", "Anna MIELCAREK"]
-link: "https://github.com/Universite-de-Bordeaux/labyrinth"
+liens:
+  - type: code
+    url: "https://github.com/Universite-de-Bordeaux/labyrinth"
 cover: "../../assets/projets/labyrinth/cover.png"
+coverAlt: "Un labyrinthe généré par le programme"
 galerie:
   - src: "../../assets/projets/labyrinth/galerie1.png"
-    alt: "Usage"
+    alt: "Aide affichée par la ligne de commande"
   - src: "../../assets/projets/labyrinth/galerie2.png"
-    alt: "10x10 Comb Maze"
+    alt: "Labyrinthe 10×10 en peigne"
   - src: "../../assets/projets/labyrinth/galerie3.png"
-    alt: "10x10 One Way Maze"
+    alt: "Labyrinthe 10×10 à sens unique"
   - src: "../../assets/projets/labyrinth/galerie4.png"
-    alt: "10x10 One Comb Maze"
+    alt: "Labyrinthe 10×10 à un seul peigne"
   - src: "../../assets/projets/labyrinth/galerie5.png"
-    alt: "10x10 Hunt and Kill Maze"
+    alt: "Labyrinthe 10×10 généré par « hunt and kill »"
   - src: "../../assets/projets/labyrinth/galerie6.png"
-    alt: "10x10 Cross Maze"
+    alt: "Labyrinthe 10×10 en croix"
 ---
 
 Projet à trois de création de labyrinthes et de solveurs dans le cadre de la matière « projet de programmation » du complément CMI.

@@ -1,7 +1,10 @@
 ---
 titre: "HexMaster2"
+domaine: jeux
+ordre: 4
 category: "independant"
-featured: false
+resume: "La suite d'HexMaster : des decks de cartes et un plateau qui grandit avec les joueurs. Prototype jouable."
+role: "Développement et dessins. Alyson est l'artiste du projet, Vincent le teste."
 dateDebut: "06/01/2026"
 dateFin: "En pause"
 tags: ["Jeu vidéo", "Stratégie", "Jeu de cartes"]
@@ -14,7 +17,9 @@ members:
   - "Micky MARI (dev, dessins)"
   - "Alyson BOURGUND (Artiste)"
   - "Vincent BRUNEAU (testeur)"
-link: "https://github.com/PGII33/HexMaster2/tree/demo"
+liens:
+  - type: code
+    url: "https://github.com/PGII33/HexMaster2/tree/demo"
 cover: "../../assets/projets/hexmaster2/cover.png"
 galerie:
   - src: "../../assets/projets/hexmaster2/cover.png"

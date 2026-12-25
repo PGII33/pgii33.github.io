@@ -1,7 +1,10 @@
 ---
 titre: "Circus Claw Machine"
+domaine: jeux
+ordre: 6
 category: "independant"
-featured: false
+resume: "Jeu de plateforme où une machine à pince décide des réglages de la partie. Global Game Jam 2024."
+role: "Conception des niveaux."
 dateDebut: "26/01/2024"
 dateFin: "28/01/2024"
 tags: ["Global Game Jam", "Jeu vidéo", "Platformer"]
@@ -13,8 +16,12 @@ stack:
       - "Unreal Engine"
       - "Blueprints"
 members: ["bluyou", "Ethan FACCA", "Micky MARI", "mr-white-r"]
-link: "https://github.com/untypequicode/circus-claw-machine"
+liens:
+  - type: code
+    url: "https://github.com/untypequicode/circus-claw-machine"
 cover: "../../assets/projets/circus-claw-machine/cover.png"
+coverAlt: "Écran d'accueil du jeu"
+vignette: "../../assets/projets/circus-claw-machine/galerie6.webp"
 galerie:
   - src: "../../assets/projets/circus-claw-machine/galerie6.webp"
     alt: "Personnage avec la machine à pince à ses côtés"

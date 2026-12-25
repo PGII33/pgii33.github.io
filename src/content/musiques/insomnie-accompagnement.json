@@ -1,8 +1,11 @@
 {
-  "titre": "Insomnie (acc.)",
+  "titre": "Insomnie (accompagnement)",
   "author": "PGII",
-  "featured": false,
-  "audio": "/musiques/audio/PGII - Insomnie (accompagnement).wav",
+  "instrument": "Piano",
+  "order": 4,
+  "duree": 59,
+  "ecoute": "/musiques/ecoute/insomnie-accompagnement.mp3",
+  "wav": "/musiques/audio/PGII - Insomnie (accompagnement).wav",
   "sheet": "/musiques/sheets/PGII - Insomnie (accompagnement).pdf",
-  "order": 4
+  "partitionDate": "novembre 2025"
 }

@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Trajet from './Trajet.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Taille } from '../lib/tuiles';
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+  taille?: Taille;
+  niveau?: 'h2' | 'h3';
+}
+const { projet, taille = 'large', niveau: Titre = 'h2', ...reste } = Astro.props;
+const { titre, resume, cover, vignette, dessin, domaine } = projet.data;
+---
+
+<article class="tuile projet" data-domaine={domaine} data-taille={taille} {...reste}>
+  {dessin ? (
+    <div class="dessin aplat"><Trajet /></div>
+  ) : (
+    <Image src={vignette ?? cover} alt="" widths={[360, 720, 1080]} sizes="(min-width: 52rem) 48vw, 96vw" />
+  )}
+  <div class="nom aplat">
+    <Titre class="titre"><a href={`/projets/${projet.id}/`} class="ouvre">{titre}</a></Titre>
+    <p>{resume}</p>
+  </div>
+</article>
+
+<style>
+  .projet {
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(10px, 1vw, 16px);
+    overflow: hidden;
+  }
+  .projet[hidden] {
+    display: none;
+  }
+  .projet :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: scale 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .projet:hover :global(img) {
+    scale: 1.03;
+  }
+  .projet:has(.dessin) {
+    background: var(--teinte);
+  }
+  .dessin {
+    position: absolute;
+    inset: 8% 8% 5.5rem;
+  }
+  [data-taille='grande'] .dessin,
+  [data-taille='entiere'] .dessin {
+    bottom: 9rem;
+  }
+  .dessin + .nom {
+    background: var(--color-case);
+  }
+  .nom {
+    position: relative;
+    z-index: 1;
+    max-width: 30rem;
+    padding: 0.65rem 1rem;
+    border-radius: 18px;
+    background: var(--teinte);
+  }
+  .nom .titre {
+    font-size: 1.2rem;
+  }
+  .ouvre::after {
+    inset: -100vmax;
+    border-radius: 0;
+  }
+  p {
+    display: none;
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+  [data-taille='grande'] {
+    grid-row: span 2;
+  }
+  [data-taille='grande'],
+  [data-taille='large'],
+  [data-taille='entiere'] {
+    grid-column: span 2;
+  }
+  [data-taille='grande'] .titre,
+  [data-taille='entiere'] .titre {
+    font-size: 1.6rem;
+  }
+  [data-taille='grande'] p,
+  [data-taille='entiere'] p {
+    display: block;
+  }
+  @media (min-width: 52rem) {
+    [data-taille='entiere'] {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 30rem) {
+    .nom {
+      padding: 0.5rem 0.75rem;
+      border-radius: 14px;
+    }
+    .nom .titre {
+      font-size: 1rem;
+    }
+    [data-taille='grande'] .titre {
+      font-size: 1.35rem;
+    }
+  }
+</style>

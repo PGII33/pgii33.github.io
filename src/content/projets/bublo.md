@@ -1,7 +1,11 @@
 ---
 titre: "Bublo"
+domaine: jeux
+ordre: 1
 category: "independant"
-featured: false
+resume: "Guider une bulle hors d'un labyrinthe avec des ventilateurs. Fait en un week-end pour la Global Game Jam."
+role: "Level design et bande originale au piano, remixée ensuite par un autre membre de l'équipe."
+musique: bublo
 dateDebut: "24/01/2025"
 dateFin: "26/01/2025"
 tags: ["Global Game Jam", "Jeu vidéo", "Platformer"]
@@ -21,13 +25,16 @@ members:
   - "zaofromage"
   - "Lucien GLASSON"
   - "glagolem"
-link: "https://github.com/Bubble-Sorters/bublo"
+liens:
+  - type: code
+    url: "https://github.com/Bubble-Sorters/bublo"
 cover: "../../assets/projets/bublo/cover.png"
+coverAlt: "Menu principal de Bublo"
 galerie:
   - src: "../../assets/projets/bublo/galerie1.png"
-    alt: "Niveau"
+    alt: "La bulle, poussée par un ventilateur dans un couloir"
   - src: "../../assets/projets/bublo/galerie2.png"
-    alt: "Niveau"
+    alt: "La bulle au fond d'un passage étroit"
 ---
 
 Bublo est un jeu de plateforme réalisé dans le cadre de la Global Game Jam 2025, dans lequel le joueur doit guider une bulle vers la sortie d'un labyrinthe à l'aide de ventilateurs.

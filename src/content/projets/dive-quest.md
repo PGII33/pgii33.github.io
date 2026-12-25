@@ -1,7 +1,10 @@
 ---
 titre: "Dive Quest"
+domaine: logiciel
+ordre: 4
 category: "independant"
-featured: true
+resume: "Cliquer sur les organes d'un plongeur pour comparer le corps humain à l'océan. Nuit de l'Info 2024."
+role: "API des textes et plongeur interactif, dont les zones cliquables ont été dessinées avec Vincent."
 dateDebut: "05/12/2024"
 dateFin: "06/12/2024"
 tags: ["Web", "Nuit de l'Info", "Travail en équipe"]
@@ -11,8 +14,11 @@ stack:
   competences:
     web: ["Nuxt", "Vue", "Tailwind CSS"]
 members: ["Ethan FACCA", "pierrelahaye", "glagolem", "Micky MARI", "Vincent BRUNEAU"]
-link: "https://divequest.untypequicode.fr/"
+liens:
+  - type: site
+    url: "https://divequest.untypequicode.fr/"
 cover: "../../assets/projets/dive-quest/cover.png"
+coverAlt: "Page d'accueil : le plongeur à la surface"
 galerie:
   - src: "../../assets/projets/dive-quest/galerie1.png"
     alt: "Bulle informative sur les veines et artères"
