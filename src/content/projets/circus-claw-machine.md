@@ -1,7 +1,7 @@
 ---
 titre: "Circus Claw Machine"
 domaine: jeux
-ordre: 6
+ordre: 8
 category: "independant"
 resume: "Jeu de plateforme où une machine à pince décide des réglages de la partie. Global Game Jam 2024."
 role: "Conception des niveaux."

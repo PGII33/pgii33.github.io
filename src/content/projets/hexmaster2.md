@@ -1,7 +1,7 @@
 ---
 titre: "HexMaster2"
 domaine: jeux
-ordre: 4
+ordre: 5
 category: "independant"
 resume: "La suite d'HexMaster : des decks de cartes et un plateau qui grandit avec les joueurs. Prototype jouable."
 role: "Développement et dessins. Alyson est l'artiste du projet, Vincent le teste."

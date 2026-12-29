@@ -1,7 +1,7 @@
 ---
 titre: "Retry RPG"
 domaine: jeux
-ordre: 3
+ordre: 4
 category: "independant"
 resume: "RPG textuel qui se joue dans le navigateur : à la mort du personnage, la génération suivante reprend."
 role: "Direction et game design : je décide des mécaniques, rédige les tickets et teste. Le code est écrit par l'IA."

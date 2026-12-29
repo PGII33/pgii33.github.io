@@ -1,7 +1,7 @@
 ---
 titre: "Net"
 domaine: jeux
-ordre: 5
+ordre: 7
 category: "academique"
 resume: "Tourner les pièces d'une grille pour relier tous les tuyaux. Versions terminal, SDL2 et web."
 role: "L'essentiel du solveur et du générateur de grilles, une bonne partie de l'affichage SDL2 et du JavaScript."
