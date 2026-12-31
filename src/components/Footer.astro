@@ -4,11 +4,11 @@ const annee = new Date().getFullYear();
 ---
 
 <footer class="cadre">
-  <div class="tuile encre aplat">
+  <div class="tuile">
     <h2>Écrivez-moi</h2>
     <ul class="rangee">
       {CONTACTS.map((c, i) => (
-        <li><a href={c.href} class:list={['bouton', { second: i }]} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>{c.label}</a></li>
+        <li><a href={c.href} class:list={['bouton', { doux: i }]} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>{c.label}</a></li>
       ))}
     </ul>
   </div>
@@ -25,10 +25,6 @@ const annee = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem 2rem;
-  }
-  .encre .second:not(:hover) {
-    background: rgb(255 255 255 / 0.13);
-    color: var(--color-case);
   }
   .mentions {
     display: flex;

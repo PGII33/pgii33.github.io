@@ -49,6 +49,10 @@ Les schémas de `src/content.config.ts` font foi ; le build échoue si un champ 
 
 Lire `DESIGN.md` avant de toucher à l'interface.
 
+## JavaScript et navigation
+
+`ClientRouter` change de page sans recharger, ce qui laisse la musique jouer. Un module ne s'exécute donc qu'une fois : tout le JavaScript est dans `src/scripts/`, importé par `site.ts`, et ce qui touche au contenu d'une page passe par `aChaquePage` (`page.ts`). Pas de `<script>` dans une page ou un composant. Un lien vers un gros fichier porte `data-astro-prefetch="false"`.
+
 ## Règles de catégorisation des projets (`tags` vs `stack`)
 
 Le frontmatter de chaque projet dans `src/content/projets/*.md` sépare deux types d'informations :

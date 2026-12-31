@@ -60,7 +60,7 @@ Style choisi par Micky : un bento clair dont les cases ont toutes une taille dif
 
 ## Colors
 
-Fond lavande, cases blanches, quelques cases en aplat. Jaune pour l'optimisation, corail pour les jeux, menthe pour le reste, bleu pour la musique et le lecteur. Texte foncé partout en clair, sauf sur le bleu et le pied de page (blanc). `data-domaine` fournit `--teinte`.
+Fond lavande, cases blanches, quelques cases en aplat. Jaune pour l'optimisation, corail pour les jeux, menthe pour le reste, bleu pour la musique et le lecteur. Texte foncé partout en clair, sauf sur le bleu (blanc). `data-domaine` fournit `--teinte`.
 
 Thème clair ou sombre selon l'appareil, sauf si le visiteur choisit avec le bouton de l'en-tête (mémorisé dans le navigateur, `data-theme="dark"`). Les cases utilisent `--color-case` et `--color-texte`, qui changent avec le thème. Une surface colorée porte la classe `.aplat` : elle garde les valeurs claires, donc un texte foncé, dans les deux thèmes.
 
@@ -80,10 +80,20 @@ Bricolage Grotesque pour les titres, Onest pour lire. Rien sous 15 px. Chiffres 
 
 Cases très arrondies, boutons en pilule, lecture dans un rond.
 
+## Motion
+
+Le mouvement explique un changement, il ne décore pas. Entre 120 et 600 ms, départ rapide et arrivée douce (`cubic-bezier(0.16, 1, 0.3, 1)`). Rien ne bouge si l'appareil demande moins d'animations.
+
+- Changement de page : fondu court, l'en-tête reste en place et sa pastille glisse. L'image d'un projet passe de sa case à sa fiche.
+- Filtre des projets : les cases gardées glissent vers leur nouvelle place.
+- Accueil : les quatre cases se posent l'une après l'autre.
+
 ## Components
 
 - **Tuile** (`.tuile`) : toute information vit dans une case. `.ouvre` rend la case entière cliquable.
 - **Lecteur** (`Lecteur.astro`, `Clavier.astro`) : un clavier de piano dont les touches s'allument avec les notes du morceau. Au repos, il montre le premier accord. Un seul par page.
+- **Mini-lecteur** (`MiniLecteur.astro`) : pilule bleue en bas à droite, quand la musique continue sur une page qui ne montre pas le morceau.
+- **Pied de page** : une case ordinaire, qui suit le thème.
 - **Tuile de projet** (`TuileProjet.astro`) : image pleine case, nom sur la couleur du domaine. Résumé sur les grandes seulement.
 - **Tournée** (`Trajet.astro`) : le dessin de l'optimisation, le plus court chemin par dix points d'exemple. Se trace une fois.
 

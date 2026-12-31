@@ -122,14 +122,6 @@ const suivants = [1, 2].map((n) => voisins[(rang + n) % voisins.length]);
   </div>
 </BaseLayout>
 
-<script>
-  // Revient à la liste telle qu'elle était filtrée
-  try {
-    const filtre = sessionStorage.getItem('liste-projets');
-    if (filtre) document.querySelector<HTMLAnchorElement>('[data-retour]')!.search = filtre;
-  } catch {}
-</script>
-
 <style>
   .retour {
     display: inline-flex;

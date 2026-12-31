@@ -40,8 +40,8 @@ const poids = (chemin: string) => `${Math.round(statSync(`public${chemin}`).size
           </div>
           {note && <p>{note} {projet && <a href={`/projets/${projet.id}/`}>Voir le jeu</a>}</p>}
           <p class="rangee">
-            {sheet && <a href={sheet} class="bouton" target="_blank" rel="noopener" aria-label={`Partition de ${titre} (PDF, nouvel onglet)`}>Partition</a>}
-            <a href={wav} class="bouton doux" download aria-label={`Télécharger ${titre} en WAV, ${poids(wav)}`}>WAV, {poids(wav)}</a>
+            {sheet && <a href={sheet} class="bouton" target="_blank" rel="noopener" data-astro-prefetch="false" aria-label={`Partition de ${titre} (PDF, nouvel onglet)`}>Partition</a>}
+            <a href={wav} class="bouton doux" download data-astro-prefetch="false" aria-label={`Télécharger ${titre} en WAV, ${poids(wav)}`}>WAV, {poids(wav)}</a>
           </p>
         </article>
       );
@@ -98,7 +98,7 @@ const poids = (chemin: string) => `${Math.round(statSync(`public${chemin}`).size
     border-radius: 50%;
     background: var(--color-bleu);
     color: #fff;
-    transition: background-color 160ms;
+    transition: background-color 160ms, scale 160ms;
   }
   .lancer:hover {
     background: var(--color-encre);

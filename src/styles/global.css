@@ -113,6 +113,10 @@
   button {
     cursor: pointer;
   }
+  button:active,
+  .bouton:active {
+    scale: 0.95;
+  }
 }
 
 @layer components {
@@ -187,7 +191,7 @@
     color: var(--color-case);
     font-weight: 600;
     line-height: 1.2;
-    transition: background-color 160ms, color 160ms;
+    transition: background-color 160ms, color 160ms, scale 160ms;
   }
   .bouton:hover {
     background: var(--color-bleu);
@@ -267,7 +271,55 @@
   }
 }
 
+/* Mouvement entre deux pages, deux thèmes ou deux filtres. Les noms des éléments
+   partagés sont posés par src/scripts/transitions.ts et projets.ts. */
+::view-transition {
+  background: var(--color-fond);
+}
+::view-transition-group(*) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Changement de page seulement : l'ancienne s'efface, la nouvelle monte */
+[data-astro-transition]::view-transition-old(root) {
+  animation: partir 120ms ease-in both;
+}
+[data-astro-transition]::view-transition-new(root) {
+  animation: arriver 340ms 60ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes partir {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arriver {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+/* Les cases en mouvement passent derrière */
+::view-transition-group(.devant),
+::view-transition-group(mini-lecteur) {
+  z-index: 1;
+}
+/* Une image qui change de format est recadrée, pas étirée */
+::view-transition-group(.carte) {
+  overflow: clip;
+  border-radius: var(--rayon);
+}
+::view-transition-old(.carte),
+::view-transition-new(.carte) {
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   *,
   ::before,
   ::after {
