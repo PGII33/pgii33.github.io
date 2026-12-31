@@ -1,0 +1,100 @@
+---
+/**
+ * Le morceau en cours, quand la page ne le montre pas. Sur toutes les pages, gardé
+ * de l'une à l'autre et piloté par src/scripts/lecteur.ts.
+ */
+---
+
+<aside class="mini aplat" data-mini hidden aria-label="Musique en cours" transition:persist="mini-lecteur">
+  <button type="button" class="lire" data-lire aria-label="Lire">
+    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor">
+      <path class="i-lire" d="M3.5 1.5v13l11-6.5z"></path>
+      <path class="i-pause" d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"></path>
+    </svg>
+  </button>
+  <div class="quoi">
+    <a href="/musiques/" data-titre></a>
+    <p class="temps" data-temps></p>
+    <p class="etat" data-etat role="status"></p>
+  </div>
+  <button type="button" class="fermer" data-fermer aria-label="Arrêter la musique">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"></path></svg>
+  </button>
+</aside>
+
+<style>
+  .mini {
+    position: fixed;
+    right: var(--gouttiere);
+    bottom: max(var(--gouttiere), env(safe-area-inset-bottom));
+    z-index: 40;
+    view-transition-name: mini-lecteur;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    max-width: calc(100vw - 2 * var(--gouttiere));
+    padding: 0.5rem;
+    border-radius: 99px;
+    background: var(--color-bleu);
+    color: #fff;
+    --foyer: var(--color-jaune);
+    transition: translate 360ms cubic-bezier(0.16, 1, 0.3, 1), display 360ms allow-discrete;
+  }
+  .mini[hidden] {
+    translate: 0 calc(100% + 3rem);
+  }
+  @starting-style {
+    .mini:not([hidden]) {
+      translate: 0 calc(100% + 3rem);
+    }
+  }
+  /* Le bas de la page reste lisible */
+  :global(body:has([data-mini]:not([hidden]))) {
+    padding-bottom: 5rem;
+  }
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    transition: background-color 160ms, scale 160ms;
+  }
+  .lire {
+    background: var(--color-case);
+    color: var(--color-texte);
+  }
+  .lire:hover {
+    background: var(--color-jaune);
+  }
+  .fermer:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .quoi {
+    min-width: 7rem;
+    line-height: 1.3;
+  }
+  a {
+    font-weight: 650;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .temps {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .etat:not(:empty) {
+    font-size: 0.9375rem;
+    color: var(--color-jaune);
+  }
+  .i-pause,
+  [data-joue] .i-lire {
+    display: none;
+  }
+  [data-joue] .i-pause {
+    display: inline;
+  }
+</style>

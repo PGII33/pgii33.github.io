@@ -23,7 +23,7 @@ const contextes = Object.entries(CONTEXTES)
 >
   <div class="tuile haut">
     <h1>Projets</h1>
-    <form class="filtres" data-filtres hidden>
+    <form class="filtres" data-filtres>
       <fieldset>
         <legend class="sr-only">Domaine</legend>
         <label><input type="radio" name="domaine" value="" checked /><span>Tous</span></label>
@@ -41,6 +41,7 @@ const contextes = Object.entries(CONTEXTES)
       <p role="status" data-compte>{projets.length} projets</p>
     </form>
   </div>
+  <noscript><style is:inline>[data-filtres] { display: none !important; }</style></noscript>
 
   <div class="grille">
     {projets.map((p, i) => (
@@ -49,60 +50,6 @@ const contextes = Object.entries(CONTEXTES)
   </div>
   <p class="tuile vide" data-vide hidden>Aucun projet ne croise ces deux filtres. <button type="button" class="bouton" data-raz>Tout afficher</button></p>
 </BaseLayout>
-
-<script>
-  import { tailles } from '../../lib/tuiles';
-
-  const form = document.querySelector<HTMLFormElement>('[data-filtres]')!;
-  const tuiles = [...document.querySelectorAll<HTMLElement>('[data-projet]')];
-  const compte = document.querySelector('[data-compte]')!;
-  const vide = document.querySelector<HTMLElement>('[data-vide]')!;
-
-  function appliquer() {
-    const f = new FormData(form);
-    const domaine = f.get('domaine');
-    const contexte = f.get('contexte');
-    const gardes = tuiles.filter((t) => {
-      const garde = (!domaine || t.dataset.domaine === domaine) && (!contexte || t.dataset.contexte === contexte);
-      t.hidden = !garde;
-      return garde;
-    });
-    const total = gardes.length;
-    // La grille se recompose pour rester pleine
-    tailles(total).forEach((taille, i) => (gardes[i].dataset.taille = taille));
-    compte.textContent = total > 1 ? `${total} projets` : `${total} projet`;
-    vide.hidden = total > 0;
-    const url = new URL(location.href);
-    for (const [cle, v] of [['domaine', domaine], ['contexte', contexte]] as const) {
-      if (v) url.searchParams.set(cle, String(v));
-      else url.searchParams.delete(cle);
-    }
-    history.replaceState(history.state, '', url);
-    // Les fiches y lisent où revenir
-    try {
-      sessionStorage.setItem('liste-projets', url.search);
-    } catch {}
-  }
-
-  function depuisUrl() {
-    const q = new URLSearchParams(location.search);
-    for (const nom of ['domaine', 'contexte']) {
-      const boutons = [...form.querySelectorAll<HTMLInputElement>(`[name="${nom}"]`)];
-      (boutons.find((b) => b.value === q.get(nom)) ?? boutons[0]).checked = true;
-    }
-    appliquer();
-  }
-
-  form.hidden = false;
-  form.addEventListener('change', appliquer);
-  document.querySelector('[data-raz]')!.addEventListener('click', () => {
-    form.reset();
-    appliquer();
-    form.querySelector('input')!.focus();
-  });
-  // pageshow passe après la restauration des champs par le navigateur
-  addEventListener('pageshow', depuisUrl);
-</script>
 
 <style>
   .haut {
@@ -115,7 +62,7 @@ const contextes = Object.entries(CONTEXTES)
   h1 {
     font-size: clamp(2.2rem, 4.2vw, 3.7rem);
   }
-  .filtres:not([hidden]) {
+  .filtres {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

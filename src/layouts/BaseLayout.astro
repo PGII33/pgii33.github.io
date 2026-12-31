@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import onest from '../assets/fonts/onest.woff2?url';
 import bricolage from '../assets/fonts/bricolage.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MiniLecteur from '../components/MiniLecteur.astro';
 
 interface Props {
   title: string;
@@ -58,6 +60,7 @@ const canonique = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <ClientRouter />
   </head>
   <body class="flex min-h-screen flex-col">
     <a href="#contenu" class="evitement bouton">Aller au contenu</a>
@@ -66,6 +69,10 @@ const canonique = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     {pied && <Footer />}
+    <MiniLecteur />
+    <script>
+      import '../scripts/site';
+    </script>
   </body>
 </html>
 

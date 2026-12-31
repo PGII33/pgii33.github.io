@@ -13,7 +13,7 @@ const { projet, taille = 'large', niveau: Titre = 'h2', ...reste } = Astro.props
 const { titre, resume, cover, vignette, dessin, domaine } = projet.data;
 ---
 
-<article class="tuile projet" data-domaine={domaine} data-taille={taille} {...reste}>
+<article class="tuile projet" data-domaine={domaine} data-taille={taille} data-tuile-projet={`/projets/${projet.id}/`} {...reste}>
   {dessin ? (
     <div class="dessin aplat"><Trajet /></div>
   ) : (
@@ -31,6 +31,7 @@ const { titre, resume, cover, vignette, dessin, domaine } = projet.data;
     align-items: flex-end;
     padding: clamp(10px, 1vw, 16px);
     overflow: hidden;
+    view-transition-class: carte;
   }
   .projet[hidden] {
     display: none;

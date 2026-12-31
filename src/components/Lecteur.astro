@@ -1,6 +1,7 @@
 ---
 /**
- * Le lecteur : un clavier qui joue. Un seul par page, piloté par src/scripts/lecteur.ts.
+ * Le lecteur : un clavier qui joue. Un seul par page, piloté par src/scripts/lecteur.ts :
+ * le son continue d'une page à l'autre.
  * Avec plusieurs morceaux, la page peut en lancer un par un bouton [data-choisir="id"].
  */
 import type { CollectionEntry } from 'astro:content';
@@ -59,10 +60,6 @@ const hauteurs = morceaux.flatMap((m) => m.notes.map((n) => n[1]));
   <div class="touches"><Clavier hauteurs={hauteurs} /></div>
 </section>
 
-<script>
-  import '../scripts/lecteur';
-</script>
-
 <style>
   .lecteur {
     display: flex;
@@ -108,7 +105,7 @@ const hauteurs = morceaux.flatMap((m) => m.notes.map((n) => n[1]));
     display: grid;
     place-items: center;
     border-radius: 50%;
-    transition: background-color 160ms;
+    transition: background-color 160ms, scale 160ms;
   }
   .lire {
     width: 4.25rem;
